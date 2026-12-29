@@ -267,3 +267,23 @@
 .sound-clue{border-radius:12px;background:#fff;padding:.8rem;margin:.8rem 0 0}
 .sound-clue audio{width:100%;max-width:100%;height:45px;margin:.5rem 0}
 .sound-clue small{display:block;color:#53645b}
+
+/* P4 Matter: visual water measurement and collection */
+.water-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.water-measure{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:.6rem;padding:.8rem;border:2px solid #b5d9ed;background:#f2f9fd;border-radius:16px;text-align:center}
+.water-number{font-size:1.35rem;color:#15527a}
+.water-vessel{position:relative;width:84px;height:100px;border:3px solid #74abc7;border-top:0;border-radius:0 0 12px 12px;background:#fff;overflow:hidden}
+.water-vessel.tall{width:55px;height:120px}
+.water-vessel.wide{width:108px;height:65px}
+.water-fill{position:absolute;inset:auto 0 0;background:#70c9ed;height:70%}
+.water-fill.full{height:85%}
+.water-fill.quarter{height:22%}
+.water-fill.equal{height:75%}
+.air-collector{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin:1rem 0;padding:1rem;border-radius:18px;background:#edf7fa;text-align:center}
+.air-zone,.air-plate{padding:.7rem 1rem;border-radius:12px;background:#fff;color:#24516a;font-weight:bold;max-width:100%;width:280px;border:2px solid #b8d8e8}
+.air-zone small,.air-plate small{display:block;font-weight:normal}
+.air-plate.cold{background:#cdeefa;border-color:#6ab4d7}
+.air-arrow{font-size:1.4rem;color:#20769a}
+.air-tank{display:grid;place-items:center;width:146px;height:85px;border:3px solid #5a9dbb;border-top:0;border-radius:0 0 16px 16px;background:#fff;color:#154a63}
+.air-tank.low{background:linear-gradient(to top,#a8e5ff 25%,white 25%)}
+.air-tank.high{background:linear-gradient(to top,#a8e5ff 75%,white 75%)}

@@ -1,11 +1,11 @@
-# Science Through IDEAs! — V13.3 P4 Human System (folder-free)
+# Science Through IDEAs! — V14 P4 Three States of Matter (folder-free)
 
 ## Deploy to your existing GitHub Pages portal
 1. Extract the ZIP on your computer. Do not upload the ZIP itself.
 2. Open https://github.com/weiwen23-debug/science-ideas.
 3. Add file → Upload files: select all individual extracted files together, replacing same names. Hidden .nojekyll is optional; leave Pages settings unchanged.
 4. Commit changes, wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=13.3. The footer should say V13.3. If necessary, use an incognito window.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=14. The footer should say V14. If necessary, use an incognito window.
 
 ## P3 curriculum alignment (V11)
 The eight named Values, Ethics and Attitudes in the MOE 2023 Primary Science Teaching & Learning Syllabus (printed p. 20, PDF p. 21) are Curiosity, Creativity, Integrity, Objectivity, Open-mindedness, Resilience, Responsibility and Healthy Scepticism.
@@ -25,7 +25,7 @@ Source: https://www.moe.gov.sg/-/media/files/primary/syllabus/2023-primary-scien
 
 Seven distinct named VEAs have meaningful P3 connections. P4 Human System now adds Objectivity, completing the eight named syllabus VEAs. Gratitude and care/concern can still be appreciated as character dispositions but are not separately named as the primary Science VEA labels.
 
-V11 completed all 18 P3 journals. V12 added two P4 Plant System journals. V13 adds two Human System journals: 22 of 28 ready, six upcoming. All nine extension content modules and extension activity configurations remain unchanged. Five VEA content modules changed. All nine have explicit task-specific success criteria; the five revised journals have six mode-specific creation prompts and tailored guidance. The home catalogue shows the primary VEA and the Teacher demo has a syllabus-alignment overview, source link and updated fictional consolidation examples.
+V11 completed all 18 P3 journals. V12 added two P4 Plant System journals. V13 added two Human System journals. V14 adds two Matter journals: 24 of 28 ready, four upcoming. All nine extension content modules and extension activity configurations remain unchanged. Five VEA content modules changed. All nine have explicit task-specific success criteria; the five revised journals have six mode-specific creation prompts and tailored guidance. The home catalogue shows the primary VEA and the Teacher demo has a syllabus-alignment overview, source link and updated fictional consolidation examples.
 
 ## Retained Magnets VEA
 Never Give Up! — a magnetic game design challenge with a failed first trial. Choose steel or aluminium token, thick or thin board. One change per comparison is encouraged; the test button is unavailable when both factors change, and a repeat test can check the outcome. The simulated observations show that the steel token moves when the same magnet is close enough in the thin-board case. The aluminium token is not noticeably attracted in the example. The scene is illustrative and does not simulate a real maze's geometry or quantitative magnetic force. Students review the practice trial table and plan a before/after creative representation. A different magnetic fishing game provides a common final transfer scenario on Resilience. No physical magnet handling required.
@@ -53,6 +53,15 @@ Never Give Up! — a magnetic game design challenge with a failed first trial. C
 - MOE syllabus Human System (P4, printed page 53): https://www.moe.gov.sg/-/media/files/primary/syllabus/2023-primary-science.pdf#page=54
 - All eight syllabus VEAs are now represented in the portal. Teacher demo shows the curriculum map and fictional developed/developing responses.
 
+## New P4 Three States of Matter journals (V14)
+- Every Drop Counts — Responsibility. Three fictional water stations ask pupils to compare measured volumes, distinguish shape from volume and choose responsible actions. The Empower task is a school water-saving campaign. The transfer scenario uses remaining water volumes in a new classroom cleaning situation. Essential drinking and hygiene must not be reduced; pupils should not repair taps themselves.
+- Making Water from Thin Air — extension. Students model cold-surface collection with drier/humid air and room-temperature/sufficiently cold surfaces, record fictional liquid volumes, and design a concept collector. Real research from MIT and NUS uses special materials and different designs; the model is not a real yield prediction. Condensation is extension learning beyond core P4 matter outcomes. No electrical construction or drinking collected water; real water requires suitable testing and treatment.
+- MOE Primary Science syllabus (P4 Matter, printed page 48): https://www.moe.gov.sg/-/media/files/primary/syllabus/2023-primary-science.pdf#page=49
+- PUB video: https://www.youtube.com/watch?v=ZcCAkWT7df4 ; water conservation: https://www.pub.gov.sg/Public/WaterLoop/Water-Conservation
+- MIT video: https://www.youtube.com/watch?v=hoXj-j0VSTA ; background: https://news.mit.edu/2020/solar-extracts-drinkable-water-1014
+- NUS Singapore research: https://news.nus.edu.sg/advanced-aerogels-for-autonomous-atmospheric-water-harvesting/
+- USGS condensation: https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle
+
 ## 3Es and Empower
 - Equip: mission, science and explicit named VEA, poll and feedback.
 - Experience: teacher-approved click-to-load multimedia, local summary and story cards/transcript, interactive questions, immediate feedback, topic-specific models where included.
@@ -60,8 +69,8 @@ Never Give Up! — a magnetic game design challenge with a failed first trial. C
 - Local PNG exports for drawings, comics, infographics; text file for lyrics, writing, speaking cues. No recordings.
 
 ## Testing
-Run node engine-test.cjs. It exercises the actual application templates and click handlers in a DOM harness: all 22 journal flows, official label membership, eight distinct focuses, dashboard alignment, catalogue, quiz feedback, media click-to-load, models, support and modes, input escaping, finishing and state clearing, and absence of persistence/network APIs. 
-Run node studio-export-test.cjs if @napi-rs/canvas is installed: 66 actual PNG renderings and 66 text exports across 22 journals. The site requires no package install. 
+Run node engine-test.cjs. It exercises the actual application templates and click handlers in a DOM harness: all 24 journal flows, official label membership, eight distinct focuses, dashboard alignment, catalogue, quiz feedback, media click-to-load, models, support and modes, input escaping, finishing and state clearing, and absence of persistence/network APIs. 
+Run node studio-export-test.cjs if @napi-rs/canvas is installed: 72 actual PNG renderings and 72 text exports across 24 journals. The site requires no package install. 
 The ZIP is verified for integrity. Live browser layout, touch input, and playback of third-party videos still require verification on an actual browser (Chromium executable is unavailable in the local test workspace).
 
 ## Privacy
@@ -71,8 +80,8 @@ YouTube privacy-enhanced embeds load only after an explicit click; ordinary conn
 ## Files
 index.html, style.css, app.js: shared interface and activity engine.
 topics.js: catalogue.
-dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js, magnets-vea.js, magnets-extension.js, plant-system-vea.js, plant-system-extension.js, human-system-vea.js, human-system-extension.js: journal modules.
-materials-labs.js, plant-cycle-labs.js, animal-cycle-labs.js, magnet-labs.js, plant-system-labs.js, human-system-labs.js: local models.
+dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js, magnets-vea.js, magnets-extension.js, plant-system-vea.js, plant-system-extension.js, human-system-vea.js, human-system-extension.js, matter-vea.js, matter-extension.js: journal modules.
+materials-labs.js, plant-cycle-labs.js, animal-cycle-labs.js, magnet-labs.js, plant-system-labs.js, human-system-labs.js, matter-labs.js: local models.
 consolidation.js: common transfer questions, scaffolds and fictional developed/developing answers.
 studio.js: mission, representation tools and export logic.
 hero.png: existing local banner.
