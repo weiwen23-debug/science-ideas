@@ -1,0 +1,17 @@
+window.IDEAS = {
+topics:[
+{level:3,id:"living",name:"Living and Non-Living Things",icon:"🌱",tone:"mint",vea:"A Dog in Danger!",extension:"Could Insects Be Our Future Food?",veaId:"dog",extensionId:"insects"},
+{level:3,id:"animals",name:"Diversity of Animals",icon:"🦋",tone:"peach",vea:"Not All Heroes Are Cute!",extension:"Animals with Real-Life Superpowers"},
+{level:3,id:"plants",name:"Diversity of Plants",icon:"🌻",tone:"mint",vea:"Every Plant Matters",extension:"The Strange World of Carnivorous Plants"},
+{level:3,id:"bacteria",name:"Bacteria",icon:"🦠",tone:"lilac",vea:"Are All Bacteria Bad?",extension:"Meet Your Invisible Helpers"},
+{level:3,id:"fungi",name:"Fungi",icon:"🍄",tone:"peach",vea:"Miracle Mushrooms?",extension:"Can Mushrooms Replace Plastic?"},
+{level:3,id:"materials",name:"Diversity of Materials",icon:"🧱",tone:"blue",vea:"Waste or Wonder?",extension:"Design Your Superhero Suit"},
+{level:3,id:"plant-cycles",name:"Life Cycles of Plants",icon:"🌿",tone:"mint",vea:"Food for the Future",extension:"Farming in Outer Space"},
+{level:3,id:"animal-cycles",name:"Life Cycles of Animals",icon:"🐛",tone:"yellow",vea:"Mission Mozzie Wipeout",extension:"The World's Strangest Animal Transformations"},
+{level:3,id:"magnets",name:"Magnets",icon:"🧲",tone:"lilac",vea:"Can You Believe It?",extension:"Can a Train Float Without Wings?"},
+{level:4,id:"plant-system",name:"Plant System",icon:"🪴",tone:"mint",vea:"Can a City Survive Without Trees?",extension:"Farming Without Soil"},
+{level:4,id:"human-system",name:"Human System",icon:"🫀",tone:"peach",vea:"Can You Trust That Advertisement?",extension:"Journey Through Your Gut"},
+{level:4,id:"matter",name:"3 States of Matter",icon:"💧",tone:"blue",vea:"Every Drop Counts",extension:"Making Water from Thin Air"},
+{level:4,id:"light",name:"Light and Shadow",icon:"🔦",tone:"yellow",vea:"When the Night Is Too Bright",extension:"The Science of Invisibility"},
+{level:4,id:"heat",name:"Heat Energy",icon:"☀️",tone:"peach",vea:"Our City Is Getting Hotter",extension:"Keeping Cool Without Electricity"}
+],journals:{}};

@@ -1,6 +1,10 @@
-# Science Through IDEAs! — GitHub Pages prototype
+# Science Through IDEAs! — GitHub Pages prototype — folder-free edition
 
 Primary 3 and Primary 4 Science e-journals · Equip → Experience → Empower
+
+## Updating the existing repository
+
+This edition contains only individual files, no subfolders. Extract the ZIP, then use Add file → Upload files in your existing science-ideas repository. Upload the extracted files together, replacing the old index.html and style.css. Commit and wait for Pages to redeploy. No Pages setting changes are required.
 
 ## Try it on your computer
 
@@ -11,7 +15,7 @@ No installation, build step, account, API key or database is required. The two p
 ## Publish on GitHub Pages
 
 1. Create a new repository, e.g. `science-ideas`, or choose a suitable existing repository. Confirm with your school that public publication, the school name and any future content are approved.
-2. Extract the ZIP. In the GitHub repository, choose **Add file → Upload files**. Upload **all extracted files and folders**, not the ZIP itself. Ensure `index.html` is at the repository root, beside `style.css`, `app.js`, `content/` and `assets/`. Include `.nojekyll` if your upload method shows hidden files (the site does not rely on Jekyll).
+2. Extract the ZIP. In the GitHub repository, choose **Add file → Upload files**. Upload **all extracted files and folders**, not the ZIP itself. Ensure `index.html` is at the repository root, beside `style.css`, `app.js`, `topics.js`, `dog.js`, `insects.js` and `hero.png`. Include `.nojekyll` if your upload method shows hidden files (the site does not rely on Jekyll).
 3. Commit the files to the main branch. Go to **Settings → Pages**.
 4. Under Build and deployment, select **Deploy from a branch**, choose `main` and `/(root)`, then Save. (Use the branch you actually uploaded to if different.)
 5. Wait for GitHub's deployment to finish. Open the URL shown in Pages settings. For a typical repository it resembles `https://YOUR-USERNAME.github.io/science-ideas/`.
@@ -37,13 +41,13 @@ The website host may still log ordinary page visits; optional external reading l
 
 ## How to expand to the remaining journals
 
-- `content/topics.js`: catalogue, level, topic titles, upcoming journal titles and active journal IDs.
-- `content/dog.js` and `content/insects.js`: two separate journal definitions. Copy one into a new file and use a new unique ID. Keep the fields for equip, experience and empower. Each quiz has zero-based correct answer indices; add `multi:true` for multi-select.
+- `topics.js`: catalogue, level, topic titles, upcoming journal titles and active journal IDs.
+- `dog.js` and `insects.js`: two separate journal definitions. Copy one into a new file and use a new unique ID. Keep the fields for equip, experience and empower. Each quiz has zero-based correct answer indices; add `multi:true` for multi-select.
 - Add the new script in index.html before app.js, and set the topic's veaId or extensionId to the new journal ID so its catalogue link becomes active.
 - `app.js`: shared journal engine and dashboard fixtures. No edits required for basic content addition.
 - `style.css`: shared responsive styling.
-- `assets/`: local illustrations. Use descriptive alternative text for informative images added later and transcripts for audio/video.
-- `tests/engine-test.cjs`: dependency-free automated engine/source test. Run `node tests/engine-test.cjs`.
+- `hero.png`: local illustrations. Use descriptive alternative text for informative images added later and transcripts for audio/video.
+- `engine-test.cjs`: dependency-free automated engine/source test. Run `node engine-test.cjs`.
 
 The source facts for the existing journals are linked inside their Empower sections. The dog story is fictional; the insect activity does not ask students to catch, handle, prepare or taste insects. Teacher review of content and official syllabus alignment is recommended before rollout.
 
