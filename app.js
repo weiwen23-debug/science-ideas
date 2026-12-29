@@ -15,7 +15,7 @@ function route(){
  if(hash!==currentRoute){session=null;currentRoute=hash}
  const homeLink=document.querySelector("#home-link");if(hash==="home")homeLink.setAttribute("aria-current","page");else homeLink.removeAttribute("aria-current");
  const dashLink=document.querySelector("#dashboard-link");if(hash==="dashboard")dashLink.setAttribute("aria-current","page");else dashLink.removeAttribute("aria-current");
- if(hash.startsWith("journal/")&&journals[hash.split("/")[1]]){let j=journals[hash.split("/")[1]];if(!session)session={j,stage:0,slide:0,answers:{},poll:null,reflections:["",""],done:false,visited:new Set([0]),lab:{habitat:"rock",skin:"sand",tested:false}};renderJournal()}
+ if(hash.startsWith("journal/")&&journals[hash.split("/")[1]]){let j=journals[hash.split("/")[1]];if(!session)session={j,stage:0,slide:0,answers:{},poll:null,reflections:["",""],done:false,visited:new Set([0]),lab:{habitat:"rock",skin:"sand",tested:false},trap:{plant:0,answers:{}}};renderJournal()}
  else if(hash==="dashboard")renderDashboard();else renderHome();focusMain();
 }
 function renderHome(){
@@ -90,9 +90,32 @@ function updateLab(action,value){
  if(action==="test"){$("#camouflage-lab").querySelector("[data-test-camo]").focus()}
  else{$("#camouflage-lab").querySelector(`[data-${action}="${value}"]`).focus()}
 }
+const trapClues=[
+ {name:"Venus flytrap",kind:"snap",clue:"Two leaf halves have teeth along their edges and sensitive hairs inside.",fact:"The two halves of the leaf can snap shut when triggered in the right way."},
+ {name:"Pitcher plant",kind:"pitfall",clue:"A hollow cup-shaped leaf has a rim and slippery sides.",fact:"Small prey may slip into the hollow pitcher and become trapped."},
+ {name:"Sundew",kind:"sticky",clue:"Tiny stalks on a leaf have glistening droplets.",fact:"Sticky droplets can hold small insects on the leaf."}
+];
+const trapChoices=[["snap","Snap shut"],["pitfall","Fall into a cup"],["sticky","Stick to droplets"]];
+function trapLab(){
+ const t=session.trap,c=trapClues[t.plant],answer=t.answers[t.plant],right=answer===c.kind;
+ const illustration=c.kind==="snap"?'<div class="trap-stem"></div><div class="trap-lobe lobe-left"></div><div class="trap-lobe lobe-right"></div>':c.kind==="pitfall"?'<div class="pitcher-lid"></div><div class="pitcher-cup"></div><div class="pitcher-rim"></div>':'<div class="sundew-leaf"></div>'+Array.from({length:7},(_,i)=>'<div class="dew-stalk dew-'+i+'"></div>').join("");
+ const solved=trapClues.filter((x,i)=>t.answers[i]===x.kind).length;
+ return `<div class="lab-title"><span class="media-type">INTERACTIVE INVESTIGATION</span><h3>Trap Detective</h3><p>Choose a plant, study its model and match the trap to how it works.</p></div>
+ <div class="lab-buttons" role="group" aria-label="Choose a plant">${trapClues.map((x,i)=>`<button class="button secondary" data-trap-plant="${i}" aria-pressed="${t.plant===i}">${x.name}${t.answers[i]===x.kind?" ✓":""}</button>`).join("")}</div>
+ <div class="trap-board"><div class="trap-scene" role="img" aria-label="${esc(c.clue)}"><div class="trap-model" aria-hidden="true">${illustration}</div></div><div class="trap-clue"><strong>${c.name}</strong><p>${c.clue}</p><small>Simplified model, not to scale.</small></div></div>
+ <strong>How does this trap catch prey?</strong><div class="lab-buttons" role="group" aria-label="Choose the trap mechanism">${trapChoices.map(([key,label])=>`<button class="button secondary" data-trap-answer="${key}" aria-pressed="${answer===key}">${label}</button>`).join("")}</div>
+ <div class="lab-result ${answer?(right?"match":"contrast"):""}" role="status">${answer?(right?"Correct! "+c.fact:"Try again. Look closely at the leaf's shape and features."):"Choose a trap mechanism to check your prediction."}</div><p class="small" role="status">${solved} of 3 traps matched.${solved===3?" Great work, Trap Detective!":""}</p>`;
+}
+function updateTrap(action,value){
+ const t=session.trap;
+ if(action==="plant"){const i=Number(value);if(!Number.isInteger(i)||!trapClues[i])return;t.plant=i;}
+ else if(action==="answer"){if(!trapChoices.some(x=>x[0]===value))return;t.answers[t.plant]=value;}
+ $("#trap-lab").innerHTML=trapLab();
+ $("#trap-lab").querySelector(`[data-trap-${action}="${value}"]`).focus();
+}
 function experienceView(j){
  let a=j.experience.slides[session.slide];
- return `${mediaView(j)}${j.experience.media?.checkpoint?quizView(j.experience.media.checkpoint,"media"):""}${j.experience.lab==="camouflage"?`<section class="activity lab" id="camouflage-lab">${camouflageLab()}</section>`:""}<div class="activity"><div class="story-head"><div><h3>${esc(j.experience.title)}</h3><p class="small">${esc(j.experience.label)}</p></div><button class="button secondary" data-read>🔊 Read aloud</button></div>
+ return `${mediaView(j)}${j.experience.media?.checkpoint?quizView(j.experience.media.checkpoint,"media"):""}${j.experience.lab==="camouflage"?`<section class="activity lab" id="camouflage-lab">${camouflageLab()}</section>`:""}${j.experience.lab==="traps"?`<section class="activity lab" id="trap-lab">${trapLab()}</section>`:""}<div class="activity"><div class="story-head"><div><h3>${esc(j.experience.title)}</h3><p class="small">${esc(j.experience.label)}</p></div><button class="button secondary" data-read>🔊 Read aloud</button></div>
  <p class="small" id="audio-status" role="status">Read-aloud uses an on-device voice if available. You can always read the text below.</p><div class="story-card ${j.tone}"><div class="story-visual" aria-hidden="true">${a.icon}</div><div class="story-content"><small>Card ${session.slide+1} of ${j.experience.slides.length}</small><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></div>
  <div class="slide-controls"><button class="button secondary" data-slide="-1" ${session.slide===0?"disabled":""}>← Previous</button><span class="slide-dots" aria-label="Card ${session.slide+1} of ${j.experience.slides.length}">${j.experience.slides.map((_,i)=>`<button class="slide-dot ${i===session.slide?"on":""}" data-slide-index="${i}" aria-label="Open card ${i+1}" ${i===session.slide?'aria-current="true"':""}></button>`).join("")}</span><button class="button secondary" data-slide="1" ${session.slide===j.experience.slides.length-1?"disabled":""}>Next card →</button></div><details><summary>Read the full story / transcript</summary>${j.experience.slides.map(x=>`<p><strong>${esc(x.title)}</strong> — ${esc(x.text)}</p>`).join("")}</details></div>
  ${quizView(j.experience.quiz,"experience")}${quizView(j.experience.extra,"extra")}<div class="lesson-nav"><button class="button secondary" data-prev>← Equip</button><button class="button primary" data-next>Next: Empower →</button></div>`
@@ -110,7 +133,11 @@ const samples=[
 {group:0,journal:"animal-vea",student:"Fictional Learner 01",answers:["I used to fear bats. I now know some help plants reproduce, so I can learn before judging.","I can find out more and observe wild animals from a safe distance."]},
 {group:1,journal:"animal-vea",student:"Fictional Learner 03",answers:["I thought snakes had no useful role. Now I know some control rat populations.","I will leave wild animals alone and ask an adult if help is needed."]},
 {group:0,journal:"animal-extension",student:"Fictional Learner 02",answers:["An octopus changes its skin pattern to blend in.","I would design a camera cover inspired by camouflage to observe wildlife without disturbing it."]},
-{group:1,journal:"animal-extension",student:"Fictional Learner 04",answers:["Geckos have tiny toe structures that help them grip.","A reusable hook could be inspired by gecko toe pads."]}
+{group:1,journal:"animal-extension",student:"Fictional Learner 04",answers:["Geckos have tiny toe structures that help them grip.","A reusable hook could be inspired by gecko toe pads."]},
+{group:0,journal:"plant-vea",student:"Fictional Learner 01",answers:["I can care for rare orchids by leaving them in their habitats.","I will check with the teacher before watering our class plant."]},
+{group:1,journal:"plant-vea",student:"Fictional Learner 03",answers:["I can observe ferns without pulling off their leaves.","I will avoid stepping on small plants in the garden."]},
+{group:0,journal:"plant-extension",student:"Fictional Learner 02",answers:["A sundew has sticky droplets that hold small prey and help it gain nutrients.","I wonder how different sundew leaves look. I can compare photographs."]},
+{group:1,journal:"plant-extension",student:"Fictional Learner 04",answers:["A pitcher plant traps prey in a cup-shaped leaf to obtain nutrients.","I wonder if pitcher plants have different colours. I can read a plant book."]}
 ];
 function renderDashboard(){
  let f=dashboardFilter,rows=samples.filter(x=>(f.group==="all"||String(x.group)===f.group)&&(f.journal==="all"||x.journal===f.journal));
@@ -128,6 +155,8 @@ main.addEventListener("click",e=>{
  if(b.dataset.habitat!==undefined&&session.j.experience.lab==="camouflage"){updateLab("habitat",b.dataset.habitat);return}
  if(b.dataset.skin!==undefined&&session.j.experience.lab==="camouflage"){updateLab("skin",b.dataset.skin);return}
  if(b.hasAttribute("data-test-camo")&&session.j.experience.lab==="camouflage"){updateLab("test");return}
+ if(b.dataset.trapPlant!==undefined&&session.j.experience.lab==="traps"){updateTrap("plant",b.dataset.trapPlant);return}
+ if(b.dataset.trapAnswer!==undefined&&session.j.experience.lab==="traps"){updateTrap("answer",b.dataset.trapAnswer);return}
  if(b.hasAttribute("data-load-media")){loadMedia();return}
  if(b.hasAttribute("data-unload-media")){unloadMedia();return}
  if(b.dataset.stage!==undefined&&!session.done){changeStage(Number(b.dataset.stage));return}
@@ -137,7 +166,7 @@ main.addEventListener("click",e=>{
  if(b.dataset.slide!==undefined||b.dataset.slideIndex!==undefined){stopSpeech();session.slide=b.dataset.slideIndex!==undefined?Number(b.dataset.slideIndex):session.slide+Number(b.dataset.slide);renderJournal();main.querySelector(".story-card").setAttribute("tabindex","-1");main.querySelector(".story-card").focus();return}
  if(b.hasAttribute("data-read")){let status=$("#audio-status");if(!("speechSynthesis" in window)){status.textContent="Read-aloud is not available on this device. Read the text below.";return}let synth=window.speechSynthesis;if(synth.speaking){synth.cancel();status.textContent="Read-aloud stopped.";return}let voice=synth.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));if(!voice){status.textContent="No on-device English voice is available. Please read the story or transcript.";return}let slide=session.j.experience.slides[session.slide];let u=new SpeechSynthesisUtterance(slide.title+". "+slide.text);u.voice=voice;u.rate=.9;u.onend=()=>{if(status.isConnected)status.textContent="Finished reading."};u.onerror=()=>{if(status.isConnected)status.textContent="Read-aloud unavailable. Please read the text below."};status.textContent="Reading this card. Press Read aloud again to stop.";synth.speak(u);return}
  if(b.hasAttribute("data-sample")){session.reflections=session.j.empower.reflection.map(r=>r.sample);renderJournal();$("#reflection-0").focus();return}
- if(b.hasAttribute("data-submit")){if(session.reflections.some(x=>!x.trim())){$("#submit-error").className="feedback try";$("#submit-error").textContent="Please add a response to both questions, or use the fictional samples.";$("#reflection-"+session.reflections.findIndex(x=>!x.trim())).focus();return}completed.add(session.j.id);session.reflections=["",""];session.answers={};session.poll=null;session.lab={habitat:"rock",skin:"sand",tested:false};session.done=true;renderJournal();focusMain();return}
+ if(b.hasAttribute("data-submit")){if(session.reflections.some(x=>!x.trim())){$("#submit-error").className="feedback try";$("#submit-error").textContent="Please add a response to both questions, or use the fictional samples.";$("#reflection-"+session.reflections.findIndex(x=>!x.trim())).focus();return}completed.add(session.j.id);session.reflections=["",""];session.answers={};session.poll=null;session.lab={habitat:"rock",skin:"sand",tested:false};session.trap={plant:0,answers:{}};session.done=true;renderJournal();focusMain();return}
  if(b.hasAttribute("data-restart")){currentRoute="";route();return}
 });
 main.addEventListener("change",e=>{
