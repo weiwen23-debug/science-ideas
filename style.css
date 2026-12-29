@@ -157,3 +157,8 @@
 .suit-sample{display:flex;flex-direction:column;gap:7px;text-align:left;padding:13px;border:2px solid #d8e3dc;background:white;border-radius:13px;color:#263c35;font:inherit;min-width:0}
 .suit-sample>span:not(.sample-icon){font-size:.8rem;line-height:1.35}.suit-sample .sample-icon{font-size:2rem}.suit-sample .select-sample{color:#246344;font-weight:800;margin-top:auto}
 @media(max-width:480px){.waste-scene{padding:12px;gap:12px}.waste-scene>span{font-size:2.7rem}.waste-options{grid-template-columns:1fr}.suit-display{grid-template-columns:1fr}.suit-status{text-align:center}.suit-samples{grid-template-columns:1fr}}
+
+/* Plant-cycle models: readable cards that wrap at mobile widths. */
+.cycle-track,.cycle-observations{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:1rem 0}
+.cycle-cell{background:#f3f8ed;border:1px solid #c6d8bd;border-radius:14px;padding:1rem;text-align:center;min-width:0;overflow-wrap:anywhere}
+.cycle-cell span{display:block;font-size:2.4rem;margin-bottom:.4rem}.cycle-cell strong{display:block}.cycle-cell p{margin:.45rem 0 0}

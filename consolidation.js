@@ -95,6 +95,21 @@ const consolidations={
  check:"Compare the bending and stretching observations, explain how the chosen material helps the sleeve move, and suggest a relevant test of the finished sleeve.",
  model:"I would choose fabric B because both fabrics bend easily, but only B stretches and returns to its shape. This can help the sleeve move with the elbow. I would repeatedly bend the sleeve on a costume model to see whether it moves freely and keeps its shape.",
  developing:"I would choose B because it bends and stretches. I would check if the sleeve can move with the elbow."
+ },
+ "plant-cycles-vea":{
+ scenario:"At the school canteen, a friend takes more bean vegetables than they need and says, ‘It does not matter if we waste them. Farmers can just grow more straight away!’",
+ question:"How would you respond? Use at least two stages of a bean plant's life cycle to explain why food takes time and care to grow. Suggest one realistic action you can take to show Gratitude for the effort behind our food.",
+ stems:["A bean plant first… then…","Growing food takes time and care because…","I can show gratitude by…"],
+ check:"Describe two stages in the correct order, explain the effort or time needed, and link one realistic action to appreciation of the people who grow our food.",
+ model:"A bean seed germinates and grows into a young plant before becoming an adult plant that can form flowers and pods. Farmers have to care for the plants as they grow. I can thank the people who grow our food and ask for a suitable serving, with more if I need it, because I appreciate their effort.",
+ developing:"Beans grow from seeds into young plants. Farmers need time to grow them, so I would avoid taking food I do not need."
+ },
+ "plant-cycles-extension":{
+ scenario:"An astronaut team harvested every lettuce plant before flowering and has no spare seeds. The next space mission needs a crop that can provide food and seeds for the following generation. The spacecraft has a growing chamber with a water supply and LED lights.",
+ question:"Why is the team unable to collect new seeds from the harvested plants? Suggest a plan using a flowering food crop that can provide seeds for another generation. Explain why the LED lights and water supply matter as the plants grow.",
+ stems:["The harvested lettuce plants did not…","For the next mission, I would let some plants…","The lights and water supply matter because…"],
+ check:"Link flowers and fruits to seed production, propose keeping some flowering crops until mature seeds develop, and explain the roles of light and water in growing plants.",
+ model:"The lettuce was harvested before flowering, so it did not develop new seeds. I would grow bean plants and allow some to produce flowers and mature pods with seeds for future crops. Seeds need water to germinate under suitable conditions, and young green plants need light to make food and grow well. The water supply helps the plants continue growing.",
+ developing:"The lettuce did not form seeds. I would keep some bean plants until they have pods with seeds, and give them water and light."
  }
-
 };
