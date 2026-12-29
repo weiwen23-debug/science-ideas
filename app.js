@@ -45,9 +45,36 @@ function quizView(q,id){
 function isCorrect(q,selected){return selected.length===q.correct.length&&q.correct.every(x=>selected.includes(x))}
 function pollView(p){return `<div class="activity"><fieldset><legend>${esc(p.question)}</legend>${p.options.map((o,i)=>`<label class="option"><input type="radio" name="poll" value="${i}" ${session.poll===i?"checked":""}><span>${esc(o)}</span></label>`).join("")}</fieldset><p class="feedback ${session.poll!==null?"correct":""}" role="status">${session.poll!==null?esc(p.feedback):""}</p></div>`}
 function equipView(j){return `<div class="activity goal"><strong>My mission</strong><p>${esc(j.goal)}</p></div><div class="activity"><h3>${esc(j.equip.title)}</h3><p>${esc(j.equip.body)}</p></div>${j.equip.poll?pollView(j.equip.poll):""}${quizView(j.equip.quiz,"equip")}<div class="lesson-nav"><button class="button primary" data-next>Next: Experience →</button></div>`}
+function mediaView(j){
+ const m=j.experience.media;if(!m)return "";
+ return `<section class="activity media-activity"><div class="media-heading"><span class="media-type">WATCH &amp; NOTICE</span><h3>${esc(m.heading)}</h3><p>${esc(m.task)}</p></div>
+ <div class="video-panel"><div class="video-placeholder" id="video-host"><div class="video-symbol" aria-hidden="true">${esc(m.videoIcon)}</div><div><span class="media-type">VIDEO · ${esc(m.publisher)}</span><h3>${esc(m.videoTitle)}</h3><p>${esc(m.preview)}</p><button class="button video-load" data-load-media>▶ Load teacher-approved video</button><small>Ask your teacher before loading. YouTube may receive device and visit information.</small></div></div></div>
+ <div class="media-controls"><button class="button secondary" data-unload-media hidden>✕ Close video</button><a href="${esc(m.watchUrl)}" target="_blank" rel="noopener noreferrer" class="button secondary">Open video on YouTube ↗</a><a href="${esc(m.sourcePage)}" target="_blank" rel="noopener noreferrer" class="media-source">Original source ↗</a></div>
+ <p class="small" id="media-status" role="status">Video is optional. If it does not load, use the key ideas below.</p>
+ <details class="media-summary"><summary>Can't watch? Read the key ideas</summary><p>${esc(m.summary)}</p></details>
+ <div class="article-preview"><div class="article-icon" aria-hidden="true">📰</div><div><span class="media-type">EXPLORE A TRUSTED WEBSITE · ${esc(m.article.publisher)}</span><h3>${esc(m.article.title)}</h3><p>${esc(m.article.prompt)}</p><p class="source-summary">${esc(m.article.summary)}</p><a class="button secondary" target="_blank" rel="noopener noreferrer" href="${esc(m.article.url)}">Explore original resource ↗</a></div></div></section>`;
+}
+function mediaUrl(m){
+ if(!m||!/^[A-Za-z0-9_-]{11}$/.test(m.videoId))return null;
+ const params=new URLSearchParams({rel:"0",autoplay:"0",playsinline:"1",cc_load_policy:"1"});
+ if(Number.isInteger(m.start)&&m.start>=0)params.set("start",String(m.start));
+ if(Number.isInteger(m.end)&&m.end>(m.start||0))params.set("end",String(m.end));
+ return "https://www.youtube-nocookie.com/embed/"+m.videoId+"?"+params.toString();
+}
+function loadMedia(){
+ const m=session.j.experience.media,url=mediaUrl(m),host=$("#video-host"),status=$("#media-status");
+ if(!url||!host)return;
+ const iframe=document.createElement("iframe");
+ iframe.src=url;iframe.title=m.videoTitle;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="encrypted-media; fullscreen; picture-in-picture";iframe.allowFullscreen=true;iframe.className="embedded-player";
+ host.replaceChildren(iframe);host.classList.add("video-loaded");$("[data-unload-media]").hidden=false;
+ status.textContent="The external player has been opened. Press play. If playback is blocked, use the key ideas or ask your teacher to open the source. It closes when you move to another story card.";
+}
+function unloadMedia(){
+ renderJournal();$("#video-host").querySelector("button").focus();
+}
 function experienceView(j){
  let a=j.experience.slides[session.slide];
- return `<div class="activity"><div class="story-head"><div><h3>${esc(j.experience.title)}</h3><p class="small">${esc(j.experience.label)}</p></div><button class="button secondary" data-read>🔊 Read aloud</button></div>
+ return `${mediaView(j)}${j.experience.media?.checkpoint?quizView(j.experience.media.checkpoint,"media"):""}<div class="activity"><div class="story-head"><div><h3>${esc(j.experience.title)}</h3><p class="small">${esc(j.experience.label)}</p></div><button class="button secondary" data-read>🔊 Read aloud</button></div>
  <p class="small" id="audio-status" role="status">Read-aloud uses an on-device voice if available. You can always read the text below.</p><div class="story-card ${j.tone}"><div class="story-visual" aria-hidden="true">${a.icon}</div><div class="story-content"><small>Card ${session.slide+1} of ${j.experience.slides.length}</small><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></div>
  <div class="slide-controls"><button class="button secondary" data-slide="-1" ${session.slide===0?"disabled":""}>← Previous</button><span class="slide-dots" aria-label="Card ${session.slide+1} of ${j.experience.slides.length}">${j.experience.slides.map((_,i)=>`<button class="slide-dot ${i===session.slide?"on":""}" data-slide-index="${i}" aria-label="Open card ${i+1}" ${i===session.slide?'aria-current="true"':""}></button>`).join("")}</span><button class="button secondary" data-slide="1" ${session.slide===j.experience.slides.length-1?"disabled":""}>Next card →</button></div><details><summary>Read the full story / transcript</summary>${j.experience.slides.map(x=>`<p><strong>${esc(x.title)}</strong> — ${esc(x.text)}</p>`).join("")}</details></div>
  ${quizView(j.experience.quiz,"experience")}${quizView(j.experience.extra,"extra")}<div class="lesson-nav"><button class="button secondary" data-prev>← Equip</button><button class="button primary" data-next>Next: Empower →</button></div>`
@@ -70,12 +97,14 @@ function renderDashboard(){
  main.innerHTML=`<a class="back" href="#home">← All journals</a><section class="dashboard-heading"><div><p class="eyebrow">TEACHER PREVIEW · FICTIONAL DATA</p><h1>Journal overview</h1><p>Explore how meaningful reflections could be displayed in a future approved teacher system.</p></div><span class="focus-tag">Demo only</span></section><aside class="privacy"><strong>No live submissions.</strong> This dashboard displays built-in fictional examples only. It is public and has no authentication. Never enter or publish actual student data here.</aside><div class="toolbar dash-toolbar"><label>Class <select id="group-filter"><option value="all">All demo classes</option>${demoGroups.map((g,i)=>`<option value="${i}" ${f.group===String(i)?"selected":""}>${g}</option>`).join("")}</select></label><label>Journal <select id="journal-filter"><option value="all">All journals</option>${Object.values(journals).map(j=>`<option value="${j.id}" ${f.journal===j.id?"selected":""}>${esc(j.title)}</option>`).join("")}</select></label></div><div class="metrics"><div><small>Example assignments</small><strong>${assigned}</strong></div><div><small>Example responses</small><strong>${rows.length}</strong></div><div><small>Example completion</small><strong>${pct}%</strong><progress value="${pct}" max="100"></progress></div></div><h2>Sample reflections</h2><div class="reflection-grid">${rows.map(r=>`<article class="activity sample"><small>${esc(demoGroups[r.group])} · ${esc(journals[r.journal].type)}</small><h3>${esc(r.student)}</h3><p class="sample-title">${esc(journals[r.journal].title)}</p>${r.answers.map((a,i)=>`<div class="sample-answer"><strong>${esc(journals[r.journal].empower.reflection[i].label)}</strong><p>${esc(a)}</p></div>`).join("")}</article>`).join("")||'<p>No fictional responses match the filters.</p>'}</div>`;
 }
 function changeStage(n){stopSpeech();session.stage=n;session.visited.add(n);renderJournal();focusMain()}
-function getQuiz(id){let j=session.j;return id==="equip"?j.equip.quiz:id==="experience"?j.experience.quiz:j.experience.extra}
+function getQuiz(id){let j=session.j;return id==="equip"?j.equip.quiz:id==="media"?j.experience.media.checkpoint:id==="experience"?j.experience.quiz:j.experience.extra}
 main.addEventListener("click",e=>{
  let b=e.target.closest("button,[data-action]");if(!b)return;
  if(b.dataset.action==="catalogue"){e.preventDefault();$("#catalogue").scrollIntoView();return}
  if(b.dataset.level){level=Number(b.dataset.level);renderHome();main.querySelector(`[data-level="${level}"]`).focus();return}
  if(!session)return;
+ if(b.hasAttribute("data-load-media")){loadMedia();return}
+ if(b.hasAttribute("data-unload-media")){unloadMedia();return}
  if(b.dataset.stage!==undefined&&!session.done){changeStage(Number(b.dataset.stage));return}
  if(b.hasAttribute("data-next")){changeStage(Math.min(2,session.stage+1));return}
  if(b.hasAttribute("data-prev")){changeStage(Math.max(0,session.stage-1));return}
