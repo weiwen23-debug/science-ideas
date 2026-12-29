@@ -1,23 +1,30 @@
-# Science Through IDEAs! — V9 Life Cycles of Animals (folder-free)
+# Science Through IDEAs! — V10 Magnets — complete Primary 3 (folder-free)
 
 ## Update the existing GitHub Pages website
 1. Extract this ZIP on your computer. Do not upload the ZIP itself.
 2. Visit https://github.com/weiwen23-debug/science-ideas.
 3. Choose Add file → Upload files. Select all extracted individual files (no subfolders). Overwrite same-name files; leave existing Pages settings unchanged. Hidden .nojekyll is optional.
 4. Commit changes. Wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=9 and check the footer says V9. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=9 to help avoid stale assets.
-6. Test both new Life Cycles of Animals journals and their interactive models. Direct links: #journal/animal-cycles-vea and #journal/animal-cycles-extension.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=10 and check the footer says V10. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=10 to help avoid stale assets.
+6. Test both new Magnets journals and their interactive models. Direct links: #journal/magnets-vea and #journal/magnets-extension.
 
-If upgrading from V8, replace index.html, app.js, style.css, topics.js, studio.js and consolidation.js, and add animal-cycles-vea.js, animal-cycles-extension.js and animal-cycle-labs.js. The complete cumulative ZIP is included for convenience. The archive is cumulative and includes unchanged earlier journal files.
+If upgrading from V9, replace index.html, app.js, style.css, topics.js, studio.js and consolidation.js, and add magnets-vea.js, magnets-extension.js and magnet-labs.js. The complete cumulative ZIP is included for convenience. The archive is cumulative and includes unchanged earlier journal files.
 
-## What's new in V9
-Sixteen ready journals, 12 upcoming; all 14 P3/P4 topics remain in the catalogue. All fourteen earlier journal content modules remain unchanged.
+## What's new in V10
+Eighteen ready journals (all nine P3 topics), 10 upcoming (all five P4 topics). All 14 P3/P4 topics remain in the catalogue. All sixteen earlier journal content modules remain unchanged.
+
+### Magnets
+- **Can You Believe It?** — Integrity in scientific investigation. SciShow Kids video and Science Buddies background. Interactive four-sample virtual test separates prediction, test observation and recorded observation. Pupils must accurately record observed results regardless of prediction. Fictional observations match the expected behaviour of an ordinary classroom magnet with specified steel, aluminium, copper and wood samples. Final transfer requires an honest record, evidence-based revision of the claim and consistent repeat testing if uncertain.
+- **Can a Train Float Without Wings?** — JR Central official video and U.S. Department of Energy reading. Simplified guided maglev model with selectable facing poles and visual attraction/repulsion feedback, plus two separate guidance and propulsion decisions. The lifted illustration assumes sufficient magnetic force to support a light guided model; it is not a quantitative physics simulation, an actual train design or a build guide. Real maglev designs differ and require engineered systems. Final transfer asks pupils to explain why changing the poles changes the force, why guides matter and why lift alone does not move a train forward.
+- Both retain six Empower Studio choices, three support levels, a common scenario-based consolidation question, and fictional teacher response examples. No magnet handling or building required. Only a teacher should supervise any physical demonstration.
+- Primary 3 is complete. Next: Primary 4 — Plant System.
+
+## Earlier updates
 
 ### Life Cycles of Animals
 - **Mission Mozzie Wipeout** — Responsibility. NEA Singapore video and official dengue prevention resource, four-stage Aedes mosquito life cycle, and virtual inspection of four fictional locations (plant saucer, unused bucket, high gutter, covered water container). Pupils choose safe actions and receive feedback about breeding prevention. Final transfer links larva/pupa development, possible persistent eggs or refilling water, responsibility to others and safe adult help. No collecting or handling mosquito larvae, stagnant water, climbing or using chemicals.
 - **The World's Strangest Animal Transformations** — real dragonfly emergence time-lapse, AMNH OLogy resource and university life-stage references; interactive evidence detective cases compare dragonfly and ladybird life cycles and evaluate a record with missing observations. Final transfer challenges an unsupported identification claim using observed evidence. The case records are invented for practice. The video is a wildlife time-lapse by an independent photographer; the scientific explanation is supported by AMNH and other references.
 - Both retain six selectable Empower Studio modes, three support levels, journal-specific common consolidation, and sample fictional teacher responses.
-- Next topic: Magnets (final P3 unit).
 
 ## Earlier updates
 
@@ -34,7 +41,7 @@ Sixteen ready journals, 12 upcoming; all 14 P3/P4 topics remain in the catalogue
 - Both journals offer the six Empower Studio modes, three support options, scenario-based consolidation with topic-specific guidance, and fictional teacher examples.
 - The revised extension uses the same Empower Studio with relevant icons and a new transfer question.
 
-### Stronger consolidation across all sixteen ready journals
+### Stronger consolidation across all eighteen ready journals
 Each journal ends with a DIFFERENT scenario or science challenge that transfers the learning to a new situation. The common question is the same whichever representation mode pupils choose. VEA questions require a thoughtful decision, relevant scientific evidence or understanding and an explicit explanation of the value in action. Extension questions require evidence-based reasoning, application and/or a relevant next investigation or design test.
 - More guidance: three journal-specific sentence stems.
 - Some guidance: a short reasoning reminder.
@@ -46,9 +53,9 @@ Each journal ends with a DIFFERENT scenario or science challenge that transfers 
 ### Fungi
 - **Miracle Mushrooms?** — Integrity, sharing scientifically accurate information rather than exaggerating. A SciShow Kids fungi video, NParks Logs Trail resource, scenario questions, and a poster-claim correction transfer task.
 - **Can Mushrooms Replace Plastic?** — mycelium packaging, a manufacturer demonstration and resource (not independent evidence), interactive drop and water tests using clearly fictional example data, and a choice/justify/further-test consolidation task. The virtual example is not evidence about all materials in real life. No growing or handling unfamiliar fungi.
-- The teacher demo is updated to reflect sixteen journals with fictional examples.
+- The teacher demo is updated to reflect eighteen journals with fictional examples.
 
-### Empower Studio (all 16 ready journals)
+### Empower Studio (all 18 ready journals)
 A common journal-specific mission and success criteria, with six selectable modes:
 - Draw it: mouse/touch drawing canvas, six colours, brush size, topic-themed stickers, undo, and an accessible written description alternative.
 - Tell a story: three editable illustrated comic panels with speech/text bubbles and topic-themed picture choices.
@@ -64,12 +71,12 @@ The Download my creation button creates a local PNG for drawings, comics and inf
 ### Bacteria
 - Are All Bacteria Bad? — Open-mindedness (considering evidence before judgements), with AMNH video, OLogy game link and local fallback, scenario questions, and consolidation about open-mindedness and sensible hygiene.
 - Meet Your Invisible Helpers — selected bacteria and fermentation, with Children's Museum & Theatre of Maine video, AMNH article, local virtual milk-to-yoghurt model and safe evidence-based questions. It is not a live experiment or a food preparation activity. Teacher preview: video shows an actual yoghurt-making demonstration; students should observe only and not replicate the preparation.
-- The teacher demo remains fictional only, now showing examples for all sixteen journals. It does not receive pupil creations or responses.
+- The teacher demo remains fictional only, now showing examples for all eighteen journals. It does not receive pupil creations or responses.
 - Prior ten content modules and their Equip/Experience content are unchanged. Empower retains the six modes, with stronger consolidation.
 
 ## Test notes
-- Node syntax checks for all JavaScript; engine-test.cjs passes with 14 topics and sixteen complete journal flows, all six mode choices across each journal, support selection, validation, reflection escaping, draft clearing, media click-to-load simulation, existing camouflage/trap models, fermentation, packaging, sorting and suit-design models, plant life cycle and space farming models, mozzie inspection and transformation evidence models, teacher demo filtering and source-level privacy checks.
-- studio-export-test.cjs passes with @napi-rs/canvas: 48 actual PNG renderings (drawing, comic and infographic across sixteen journals) and 48 text download payloads (song, write, speak), including strokes and stickers.
+- Node syntax checks for all JavaScript; engine-test.cjs passes with 14 topics and eighteen complete journal flows, all six mode choices across each journal, support selection, validation, reflection escaping, draft clearing, media click-to-load simulation, existing camouflage/trap models, fermentation, packaging, sorting and suit-design models, plant life cycle and space farming models, mozzie inspection and transformation evidence models, magnetic evidence and guided maglev models, teacher demo filtering and source-level privacy checks.
+- studio-export-test.cjs passes with @napi-rs/canvas: 54 actual PNG renderings (drawing, comic and infographic across eighteen journals) and 54 text download payloads (song, write, speak), including strokes and stickers.
 - The Chromium launcher exists, but its actual browser executable is missing in the execution workspace. On-device responsive layout, mouse/touch input and the browser download trigger remain to be verified on the live site. Video playback/embedding has not been independently checked. The source pages and publisher search metadata were verified. The archive is checked for integrity.
 - Run node engine-test.cjs locally, and (optional, with @napi-rs/canvas installed) node studio-export-test.cjs. The website itself requires no dependencies.
 
@@ -80,6 +87,10 @@ No video player, thumbnail, script or tracking resource loads automatically. Tea
 
 ## Resource references
 All journal source links are included in the final sections of individual journals.
+- SciShow Kids — Fun with Magnets!: https://www.youtube.com/watch?v=s236Q1nuWXg
+- Science Buddies — Magnet Mining: https://www.sciencebuddies.org/teacher-resources/lesson-plans/magnet-mining
+- JR Central — SCMAGLEV MOVIE: https://www.youtube.com/watch?v=W9GyfWN1eIg
+- U.S. Department of Energy — How Maglev Works: https://www.energy.gov/articles/how-maglev-works
 - NEA Singapore — Get educated! on mosquitoes!: https://www.youtube.com/watch?v=26M70QY13hs
 - NEA — Stop Dengue Now: https://www.nea.gov.sg/dengue-zika/stop-dengue-now
 - CDC — Life Cycle of Aedes Mosquitoes: https://www.cdc.gov/mosquitoes/about/life-cycle-of-Aedes-mosquitoes.html
@@ -108,10 +119,11 @@ All journal source links are included in the final sections of individual journa
 ## Modular files
 index.html, style.css, app.js: shared interface and activity engine.
 topics.js: 14 topics and their ready/upcoming state.
-dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js: journal contents.
+dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js, magnets-vea.js, magnets-extension.js: journal contents.
 materials-labs.js: recycling decision and suit-design models.
 plant-cycle-labs.js: life cycle sequencing and fictional space farm investigation.
 animal-cycle-labs.js: fictional mozzie inspection and transformation evidence case models.
+magnet-labs.js: virtual prediction-observation-record investigation and guided maglev demonstration.
 studio.js: topic-specific mission configuration and shared Empower Studio editor, rendering and export.
 consolidation.js: scenario-specific consolidation prompts, scaffolds, self-checks and fictional teacher examples.
 hero.png: existing local banner.

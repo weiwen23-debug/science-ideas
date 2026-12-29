@@ -127,5 +127,21 @@ const consolidations={
  check:"Use evidence of a pupa to identify a four-stage pattern, contrast with the dragonfly's three-stage pattern, recognise the ladybird's similar pattern and explain why the pattern or wings alone cannot identify an exact species.",
  model:"I disagree. The observed larva becomes a pupa, then an adult, so the insect has the same four main life stages as a ladybird. A dragonfly has a nymph but no pupa. The pupa is more useful evidence about the life-cycle pattern than wings alone. To identify the exact species, I would compare the adult's body shape and wing patterns with a reliable identification guide.",
  developing:"The insect has a pupa like a ladybird and not a dragonfly. I would look at its body and compare it with a guide."
+ },
+ "magnets-vea":{
+ scenario:"Your group predicts that all metals will be attracted by a magnet. You test a steel clip and an aluminium strip using the same magnet and method. The steel clip is attracted but the aluminium strip is not. Your partner wants to change the aluminium result to match the group's prediction before showing the teacher.",
+ question:"What should you tell your partner? Use both observations to explain whether the claim is supported. Explain what you would do if the group doubts the unexpected result and how your decision demonstrates Integrity.",
+ stems:["The claim is / is not supported because…","If we are unsure, I would…","I demonstrate Integrity by…"],
+ check:"Use both observations, revise the all-metals claim, suggest checking and repeating with the same method without altering records, and explain why honest evidence matters.",
+ model:"The claim is not supported because the steel clip was attracted but the aluminium strip was not. I would record both results honestly and check our method, then repeat the test using the same magnet and method if we are unsure. I would update the claim to say some metals are magnetic, not all. Integrity means sharing what we really observed, rather than changing results to match what we hoped to see.",
+ developing:"Only the steel clip was attracted, so not all metals are magnetic. I would leave the results as they are and repeat the test."
+ },
+ "magnets-extension":{
+ scenario:"A group builds a guided model train with its south pole facing down and a north pole facing up on the track. It is pulled towards the track. They reverse the track magnet and the light model is supported above the track. When they remove its side guides, it tips sideways. The model does not move forward by itself.",
+ question:"Explain why reversing the track magnet changed what happened using the facing magnetic poles. Use the tipping observation to explain the purpose of the guides, and suggest what else a real maglev train needs to travel forward.",
+ stems:["Initially S faces N, so… After reversing…","The model tipped because… The guides help…","To travel forward, a real train also needs…"],
+ check:"Correctly explain unlike-pole attraction and like-pole repulsion, use tipping evidence to explain guidance, and distinguish lift from a separate forward force or propulsion system.",
+ model:"At first S faced N, so the magnets attracted. When the track magnet was reversed, S faced S, so they repelled and the light guided model was lifted. Removing the guides caused the model to tip, showing that the guides help it stay aligned. Lift alone does not move the train forward, so real maglev trains need a powered propulsion system to provide a force along the guideway.",
+ developing:"S and N attract, while S and S repel. The guides prevent tipping. A real train needs a force to move forward."
  }
 };
