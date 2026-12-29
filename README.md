@@ -1,11 +1,11 @@
-# Science Through IDEAs! — V13.1 P4 Human System (folder-free)
+# Science Through IDEAs! — V13.3 P4 Human System (folder-free)
 
 ## Deploy to your existing GitHub Pages portal
 1. Extract the ZIP on your computer. Do not upload the ZIP itself.
 2. Open https://github.com/weiwen23-debug/science-ideas.
 3. Add file → Upload files: select all individual extracted files together, replacing same names. Hidden .nojekyll is optional; leave Pages settings unchanged.
 4. Commit changes, wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=13.1. The footer should say V13.1. If necessary, use an incognito window.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=13.3. The footer should say V13.3. If necessary, use an incognito window.
 
 ## P3 curriculum alignment (V11)
 The eight named Values, Ethics and Attitudes in the MOE 2023 Primary Science Teaching & Learning Syllabus (printed p. 20, PDF p. 21) are Curiosity, Creativity, Integrity, Objectivity, Open-mindedness, Resilience, Responsibility and Healthy Scepticism.
@@ -39,11 +39,12 @@ Never Give Up! — a magnetic game design challenge with a failed first trial. C
 - Teacher background: https://extension.unh.edu/resource/hydroponics-home
 - Responsibility is one of the eight named syllabus VEAs; the P4 journal reinforces it in a different science context. Objectivity is now included in Human System.
 
-## P4 Human System journals (V13.1)
-- Can You Trust That Advertisement? — Objectivity. Pupils compare fictional cereal labels (equal mass and different serving sizes), judge supported, contradicted and insufficiently evidenced claims, and produce a science fact-check. A new consolidation scenario uses equal-volume drink data and knowledge of the stomach and small intestine to distinguish evidence from preference. No personal diet tracking, dietary recommendation, tasting or real brand evaluation.
-- Meet the Tiny Helpers in Your Gut! — revised extension. This replaces the earlier digestive-model task to avoid duplication of Project Work. Pupils connect P3 bacteria to the large intestine and compare fictional fibre breakdown observations. They create a discovery feature from the point of view of a gut bacterium. The common transfer scenario uses two fictional bacteria types with different breakdown outcomes and asks whether the model proves a claim about cultured milk. No tasting, purchase, culturing or bodily samples required. Yakult and VITAGEN manufacturer pages are presented as commercial sources, not independent evidence of health effects.
-- FDA Read the Label Youth Outreach (US label; local comparison uses Singapore HealthHub guidance): https://www.fda.gov/food/nutrition-facts-label/read-label-youth-outreach-materials
-- HealthHub food label reading: https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/reading-food-labels
+## P4 Human System journals (V13.3)
+- Why Does My Tummy Growl? — Objectivity. Replaces the chewing task to avoid duplication of existing activities. Pupils predict, then open three fictional detective records: hungry with a rumble, not hungry with a rumble and hungry with no audible rumble. Two locally bundled original synthetic rumbling effects are optional and labelled as illustrations, not actual recordings. All observations are available in text. The Empower task is a Body Mystery Detective feature. The transfer scenario adds incomplete information and asks pupils to use counterexamples, explain digestive movement and recognise evidence limits. No collection of student information, microphone, body recording or changes to meal times.
+- Meet the Tiny Helpers in Your Gut! — revised extension. This replaces the earlier digestive-model task to avoid duplication of Project Work. Pupils connect P3 bacteria to the large intestine and compare fictional fibre breakdown observations. A simple definition of fibre uses familiar plant foods and explains its role in waste movement and as material some gut bacteria can break down. They create a discovery feature from the point of view of a gut bacterium. The common transfer scenario uses two fictional bacteria types with different breakdown outcomes and asks whether the model proves a claim about cultured milk. No tasting, purchase, culturing or bodily samples required. Yakult and VITAGEN manufacturer pages are presented as commercial sources, not independent evidence of health effects.
+- SciShow video: https://www.youtube.com/watch?v=NqwTeM9h-Rc
+- Ask Dr. Universe: https://askdruniverse.wsu.edu/2025/10/16/tummy-rumble-im-hungry/
+- KidsHealth digestive glossary: https://kidshealth.org/MedStarHealth/en/kids/digestive-glossary.html
 - NIDDK digestive system reference: https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works
 - TED-Ed video: https://www.youtube.com/watch?v=1sISguPDlhY
 - Yakult manufacturer: https://yakult.com.sg/about-yakult/ and https://yakult.com.sg/manufacturing-process/
@@ -75,6 +76,7 @@ materials-labs.js, plant-cycle-labs.js, animal-cycle-labs.js, magnet-labs.js, pl
 consolidation.js: common transfer questions, scaffolds and fictional developed/developing answers.
 studio.js: mission, representation tools and export logic.
 hero.png: existing local banner.
+rumble-a.wav, rumble-b.wav: optional original, locally stored synthetic rumbling effects (not real recordings).
 engine-test.cjs, studio-export-test.cjs: optional tests.
 .nojekyll: GitHub Pages marker.
 
