@@ -225,3 +225,31 @@
 .hydro-bed{background:#c5d0c4;border-radius:8px 8px 0 0;padding:.5rem;font-weight:700;color:#223d30}
 .hydro-water{background:#c0e9f7;border:2px solid #80c7e2;border-radius:0 0 16px 16px;padding:1rem;color:#163b50;font-weight:700}
 .hydro-water.dry{background:#eee4d0;border-color:#bcaa8b;color:#503c23}
+
+/* P4 Human System laboratories */
+.food-packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.food-box{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5rem;text-align:center;padding:1rem;border-radius:18px;border:2px solid #d3d8c9;min-height:150px}
+.food-box>span{font-size:clamp(2rem,6vw,3.5rem)}
+.food-box strong{font-size:clamp(1rem,3vw,1.35rem)}
+.food-box.rocket{background:#fce4bd;color:#5e3117;border-color:#edb776}
+.food-box.explorer{background:#e5efd8;color:#264c28;border-color:#aecb9d}
+.food-equal{background:#e1f4e1;font-weight:bold}
+.gut-route{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.gut-route button{flex:1 1 100px;min-width:95px;padding:.7rem .4rem;display:grid;gap:.25rem;justify-items:center;border:2px solid #ded8d0;border-radius:15px;background:#fff5ee;color:#244137;font:inherit;cursor:pointer}
+.gut-route button>span{font-size:1.9rem}
+.gut-route button[aria-pressed="true"]{border-color:#207355;background:#d9efdf;box-shadow:0 0 0 2px #a5d4b2}
+.surface-model{height:150px;background:#f6e5e1;border:2px dashed #b96756;border-radius:15px;display:grid;align-content:center;gap:1rem;padding:1rem;margin:1rem 0;text-align:center}
+.surface-units{display:flex;justify-content:space-evenly;align-items:center;max-width:300px;width:100%;margin:auto;border-bottom:7px solid #af5c47;padding:.5rem;color:#863824}
+.surface-units span{font-size:1.2rem}
+.folded .surface-units{border-bottom:0;align-items:start;height:60px;border-radius:5px;background:repeating-linear-gradient(90deg,#f6e5e1 0 6%,#efb6a7 6% 18%,#f6e5e1 18% 25%)}
+.folded .surface-units span:nth-child(even){align-self:end}
+@media(max-width:450px){.food-packages{gap:.5rem}.food-box{padding:.65rem}.gut-route button{flex-basis:95px}.surface-units span{font-size:.9rem}}
+
+/* Microbe comparison cards */
+.microbe-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.gut-sample{background:#f0f7e8;border:2px solid #b6d7a0;border-radius:16px;padding:1rem;min-width:0}
+.gut-sample h4{margin:0;color:#244c38;font-size:1.15rem}
+.gut-sample>span{font-size:2rem}
+.microbe-dots{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;text-align:center;border-radius:12px;background:#fff;padding:.7rem;margin:.8rem 0;color:#7b4c23;font-size:1.3rem}
+.microbe-dots .broken{opacity:.18}
+@media(max-width:520px){.microbe-samples{grid-template-columns:1fr}}

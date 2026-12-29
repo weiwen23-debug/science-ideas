@@ -10,7 +10,7 @@ topics:[
 {level:3,id:"animal-cycles",name:"Life Cycles of Animals",icon:"🐛",tone:"yellow",vea:"Mission Mozzie Wipeout",extension:"The World's Strangest Animal Transformations",veaId:"animal-cycles-vea",extensionId:"animal-cycles-extension"},
 {level:3,id:"magnets",name:"Magnets",icon:"🧲",tone:"lilac",vea:"Never Give Up!",extension:"Can a Train Float Without Wings?",veaId:"magnets-vea",extensionId:"magnets-extension"},
 {level:4,id:"plant-system",name:"Plant System",icon:"🪴",tone:"mint",vea:"Can a City Survive Without Trees?",extension:"Farming Without Soil",veaId:"plant-system-vea",extensionId:"plant-system-extension"},
-{level:4,id:"human-system",name:"Human System",icon:"🫀",tone:"peach",vea:"Can You Trust That Advertisement?",extension:"Journey Through Your Gut"},
+{level:4,id:"human-system",name:"Human System",icon:"🫀",tone:"peach",vea:"Can You Trust That Advertisement?",extension:"Meet the Tiny Helpers in Your Gut!",veaId:"human-system-vea",extensionId:"human-system-extension"},
 {level:4,id:"matter",name:"3 States of Matter",icon:"💧",tone:"blue",vea:"Every Drop Counts",extension:"Making Water from Thin Air"},
 {level:4,id:"light",name:"Light and Shadow",icon:"🔦",tone:"yellow",vea:"When the Night Is Too Bright",extension:"The Science of Invisibility"},
 {level:4,id:"heat",name:"Heat Energy",icon:"☀️",tone:"peach",vea:"Our City Is Getting Hotter",extension:"Keeping Cool Without Electricity"}
