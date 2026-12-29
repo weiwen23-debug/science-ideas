@@ -31,3 +31,30 @@
 .article-preview .source-summary{font-size:.83rem;color:#50675b;margin:9px 0}
 .article-preview a{margin-top:7px}
 @media(max-width:640px){.media-heading{padding:16px}.video-panel{margin:0 16px}.video-placeholder{grid-template-columns:1fr;gap:7px;padding:16px;text-align:center}.video-symbol{font-size:3.5rem}.media-controls{padding:12px 16px 0}.media-summary{margin:0 16px 12px}#media-status{padding:8px 16px}.article-preview{padding:16px;gap:10px}.article-icon{font-size:1.5rem;padding:8px}.article-preview .button{font-size:.8rem}.embedded-player{min-height:180px}}
+
+/* Original simplified visual model: compare a skin pattern against a habitat. */
+.lab{background:#f6faf6}
+.lab-title h3{font-size:1.4rem;margin:7px 0}
+.lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.lab-controls>div{padding:12px;background:white;border:1px solid var(--line);border-radius:12px}
+.lab-controls strong{font-size:.9rem}
+.lab-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.lab-buttons .button{font-size:.83rem;min-height:40px;padding:9px 11px}
+.lab-buttons [aria-pressed=true]{background:#176545;color:#fff;border-color:#176545}
+.camouflage-scene{--rock:radial-gradient(ellipse at 15px 18px,#817c67 12%,transparent 16%),radial-gradient(ellipse at 55px 57px,#a4a18c 11%,transparent 18%),radial-gradient(ellipse at 41px 14px,#514f43 18%,transparent 23%),#6f6b59;--sand:radial-gradient(ellipse at 15px 18px,#e8d2a2 12%,transparent 16%),radial-gradient(ellipse at 55px 57px,#f1e2be 11%,transparent 18%),radial-gradient(ellipse at 41px 14px,#b59d78 18%,transparent 23%),#d5bd91;min-height:240px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;background-size:70px 65px;isolation:isolate}
+.habitat-rock{background:var(--rock);background-size:70px 65px}
+.habitat-sand{background:var(--sand);background-size:70px 65px}
+.model-octopus{position:relative;width:190px;height:180px;isolation:isolate}
+.skin-rock{--octo-skin:var(--rock)}
+.skin-sand{--octo-skin:var(--sand)}
+.octo-head,.octo-arm{position:absolute;background:var(--octo-skin);background-size:70px 65px;box-shadow:inset 0 -3px 5px #00000016}
+.octo-head{width:86px;height:87px;left:52px;top:30px;border-radius:50% 50% 43% 43%;z-index:2}
+.octo-arm{width:22px;height:74px;left:84px;top:90px;border-radius:55% 55% 42% 42%;transform-origin:50% 8%;z-index:1}
+.arm-0{transform:rotate(-98deg)}.arm-1{transform:rotate(-70deg)}.arm-2{transform:rotate(-44deg)}.arm-3{transform:rotate(-15deg)}.arm-4{transform:rotate(17deg)}.arm-5{transform:rotate(46deg)}.arm-6{transform:rotate(72deg)}.arm-7{transform:rotate(98deg)}
+.lab-controls-row{display:flex;align-items:center;gap:13px;margin-top:14px}
+.lab-controls-row .button{flex-shrink:0}
+.lab-result{background:#edf1eb;border:1px solid #dce4db;padding:14px;border-radius:11px;margin-top:12px;font-weight:700}
+.lab-result.match{background:#e0f2e5;color:#204e32;border-color:#a6cdb0}
+.lab-result.contrast{background:#fff0da;color:#6c461c;border-color:#e7c691}
+.poll-recall{background:#eef5e9;border-radius:10px;padding:13px;margin:13px 0}
+@media(max-width:640px){.lab-controls{grid-template-columns:1fr}.lab-controls-row{align-items:start;flex-direction:column}.camouflage-scene{min-height:205px}}
