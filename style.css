@@ -302,3 +302,19 @@
 .mirror-cell.ray-lit{background:#ffe6a3;color:#523917}.mirror-surface{border:2px solid #79c5de}
 
 .light-audit{background:#fff8df;border:2px solid #eac75a;border-radius:16px;padding:1rem;margin:1rem 0}.audit-claim{background:#fff;border-radius:12px;padding:1rem;margin:.6rem 0}.audit-claim p{font-weight:700;margin:.4rem 0}.audit-steps{padding-left:1.5rem;line-height:1.6}.audit-steps li{margin-bottom:.4rem}.audit-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}.audit-records h4,.audit-records>p{grid-column:1/-1;margin:.3rem 0}.audit-records fieldset{min-width:0;background:#fff;border:1px solid #dfd8c2;border-radius:12px;padding:.7rem}.audit-records legend{font-weight:700;color:#164c3b}.audit-records button[aria-pressed="true"]{background:#164c3b;color:white}.audit-records button:disabled{opacity:1;cursor:default}.audit-records button:disabled[aria-pressed="false"]{opacity:.45}@media(max-width:600px){.audit-records{grid-template-columns:1fr}}
+
+/* Heat labs */
+.heat-visual,.cool-visual{display:flex;align-items:center;justify-content:center;gap:1.3rem;background:#fff0d7;border:2px solid #eac27c;border-radius:16px;padding:1.25rem;flex-wrap:wrap;margin:1rem 0}
+.heat-shade{background:#e1f3e6;border-color:#a0c7a5}.heat-big-icon{font-size:3rem}.tile-block{width:76px;height:42px;border-radius:8px;background:#bba99b;box-shadow:0 7px 0 #88756a;border:2px solid #88756a}
+.heat-reading{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid #e5decf;padding:.7rem;border-radius:12px;width:fit-content;max-width:100%;margin:.4rem 0}.heat-reading strong{display:block;font-size:1.6rem;color:#934a22}.heat-reading small{display:block;color:#344c42}.thermo-track{display:flex;align-items:flex-end;width:18px;height:74px;background:#eee;border:2px solid #987a67;border-radius:12px;overflow:hidden}.thermo-track span{width:100%;height:4%;background:#e45e49;border-radius:7px}
+.heat-place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.8rem 0}.heat-place-grid button{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:#fff4df;border:2px solid #e4bd7c;padding:.75rem;border-radius:12px;color:#193b31;cursor:pointer}.heat-place-grid button span{font-size:2rem}.heat-place-grid button[aria-pressed=true]{border-color:#21624b;background:#e2f0dc}.heat-place-grid button small{font-weight:700}
+.cool-visual{background:#eaf5ff;border-color:#89b5d2}.cool-bottle{position:relative;width:95px;height:154px;background:linear-gradient(#f6ffff,#a9def6);border:3px solid #4787aa;border-radius:24px 24px 14px 14px;display:flex;align-items:center;justify-content:center;color:#22536e}.cool-bottle:before{content:"";position:absolute;top:-13px;width:42px;height:14px;border-radius:4px;background:#2d7194}.cool-bottle strong{background:#dcc4a1;border:2px dashed #a38363;padding:.5rem}.wet-sleeve strong{background:#81c8dc;border-color:#2f819c}.cool-bottle span{position:absolute;right:-18px;top:24px;font-size:1.7rem}
+@media(max-width:480px){.heat-place-grid{grid-template-columns:1fr}.heat-place-grid button{flex-direction:row;justify-content:space-between;text-align:left;gap:.5rem}}
+.thermo-track .heat-level-24{height:16%}
+.thermo-track .heat-level-28{height:32%}
+.thermo-track .heat-level-30{height:40%}
+.thermo-track .heat-level-32{height:48%}
+.thermo-track .heat-level-33{height:52%}
+.thermo-track .heat-level-34{height:56%}
+.thermo-track .heat-level-42{height:88%}
+.thermo-track .heat-level-43{height:92%}

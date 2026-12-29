@@ -1,11 +1,11 @@
-# Science Through IDEAs! — V15.1 P4 Light and Shadow (folder-free)
+# Science Through IDEAs! — V16 P4 Heat Energy — complete portal (folder-free)
 
 ## Deploy to your existing GitHub Pages portal
 1. Extract the ZIP on your computer. Do not upload the ZIP itself.
 2. Open https://github.com/weiwen23-debug/science-ideas.
 3. Add file → Upload files: select all individual extracted files together, replacing same names. Hidden .nojekyll is optional; leave Pages settings unchanged.
 4. Commit changes, wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=15.1. The footer should say V15.1. If necessary, use an incognito window.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=16. The footer should say V16. If necessary, use an incognito window.
 
 ## P3 curriculum alignment (V11)
 The eight named Values, Ethics and Attitudes in the MOE 2023 Primary Science Teaching & Learning Syllabus (printed p. 20, PDF p. 21) are Curiosity, Creativity, Integrity, Objectivity, Open-mindedness, Resilience, Responsibility and Healthy Scepticism.
@@ -99,3 +99,6 @@ Adds two P4 journals (26 of 28 now ready). VEA: When the Night Is Too Bright, Ob
 
 ## V15.1 — School Light Detective
 Replaces the Light VEA Empower lamp design with a teacher-led classroom observation investigation (or explicitly fictional practice data). Pupils compare two locations under usual and selected-light-off settings, record four categorical observations, create an evidence-based recommendation in six modes, and answer a new transfer reflection on Objectivity. All observations remain temporary in the current page; no names or personal details should be entered. A classroom visibility check is not a professional lighting assessment; school staff retain responsibility for safe lighting. The Light Experience and Extension journal remain unchanged.
+
+## V16 — Heat Energy (complete)
+All 14 topics and 28 journals are now ready. Heat VEA: Our City Is Getting Hotter — Objectivity (MOE syllabus printed page 76). Compare identical fictional sun/shade tiles and model school surface temperatures; make a Cool Recess Guide for younger pupils. Do not use the surface readings as a safety rating. Extension: Keeping Cool Without Electricity — investigate the Zeer pot and test a damp sleeve on a virtual capped bottle, compare humidity and wet/dry cloth, then invent a sleeve and plan a fair test. The data are explicitly fictional, not predicted or real school measurements. Both journals include click-to-load teacher-approved videos, source links and fallback text, six creation modes, three support choices, transfer reflections and fictional dashboard examples. All previous journals are retained.
