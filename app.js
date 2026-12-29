@@ -4,7 +4,7 @@ const main=document.querySelector("#main");
 const stages=["Equip","Experience","Empower"];
 const stageDesc=["Get ready to learn","Explore and discover","Make learning your own"];
 const icons=["🎒","🧭","🚀"];
-let level=3, filter="all", session=null, currentRoute="", completed=new Set(), dashboardFilter={group:"all",journal:"all"};
+let level=3, filter="all", session=null, currentRoute="", completed=new Set();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>main.querySelector(s);
 const link=(id)=>"#journal/"+id;
@@ -14,9 +14,9 @@ function route(){
  const hash=location.hash.slice(1)||"home";stopSpeech();
  if(hash!==currentRoute){session=null;currentRoute=hash}
  const homeLink=document.querySelector("#home-link");if(hash==="home")homeLink.setAttribute("aria-current","page");else homeLink.removeAttribute("aria-current");
- const dashLink=document.querySelector("#dashboard-link");if(hash==="dashboard")dashLink.setAttribute("aria-current","page");else dashLink.removeAttribute("aria-current");
+ const teacherLink=document.querySelector("#teacher-link");if(hash==="teacher"||hash==="dashboard")teacherLink.setAttribute("aria-current","page");else teacherLink.removeAttribute("aria-current");
  if(hash.startsWith("journal/")&&journals[hash.split("/")[1]]){let j=journals[hash.split("/")[1]];if(!session)session={j,stage:0,slide:0,answers:{},poll:null,reflections:["",""],done:false,visited:new Set([0]),lab:{habitat:"rock",skin:"sand",tested:false},trap:{plant:0,answers:{}},microbe:0,packaging:{test:"drop",choice:null},materials:freshMaterials(),plantCycles:freshPlantCycles(),animalCycles:freshAnimalCycles(),magnets:freshMagnets(),plantSystems:freshPlantSystems(),humans:freshHumans(),matter:freshMatter(),light:freshLight(),heat:freshHeat(),studio:newStudio()};renderJournal()}
- else if(hash==="dashboard")renderDashboard();else renderHome();focusMain();
+ else if(hash==="teacher"||hash==="dashboard")renderTeacherResources();else renderHome();focusMain();
 }
 function renderHome(){
  const selected=topics.filter(t=>t.level===level&&(filter==="all"||t.veaId));
@@ -140,78 +140,14 @@ function experienceView(j){
  ${quizView(j.experience.quiz,"experience")}${quizView(j.experience.extra,"extra")}<div class="lesson-nav"><button class="button secondary" data-prev>← Equip</button><button class="button primary" data-next>Next: Empower →</button></div>`
 }
 function empowerView(j){return `<div class="activity goal"><h3>${esc(j.empower.title)}</h3><p>${esc(j.empower.summary)}</p></div>${studioView(j)}<div class="activity challenge"><h3>🌟 Your real-world challenge</h3><p>${esc(j.empower.challenge)}</p></div><details class="activity"><summary>Optional teacher-approved reading</summary><p>External sources are not required to complete this journal. Ask your teacher before opening.</p><ul>${j.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join("")}</ul></details><div class="lesson-nav"><button class="button secondary" data-prev>← Experience</button></div>`}
-function finishView(j){return `<div class="activity celebration"><div aria-hidden="true">🎉</div><h3>Mission complete!</h3><p>You practised all three Es. Your temporary creation and reflection have been cleared. Nothing was sent to a teacher or saved.</p><p><strong>${esc(j.empower.challenge)}</strong></p><div class="finish-actions"><a class="button primary" href="#home">Explore more journals</a><button class="button secondary" data-restart>Practise again</button></div></div>`}
-const demoGroups=["Demo Class A","Demo Class B"];
-const samples=[
-{group:0,journal:"dog",student:"Fictional Learner 01",answers:["Janelle told her uncle so someone could help safely.","I will water our class plant when it needs water."]},
-{group:0,journal:"dog",student:"Fictional Learner 02",answers:["She noticed the dog needed help instead of walking away.","I can tell an adult if I see a hurt animal."]},
-{group:1,journal:"dog",student:"Fictional Learner 03",answers:["She asked for help from a trusted adult.","I can make sure my pet has fresh water with an adult."]},
-{group:0,journal:"insects",student:"Fictional Learner 01",answers:["Some insects provide protein, but they have to be prepared safely.","How much land do insect farms need?"]},
-{group:1,journal:"insects",student:"Fictional Learner 03",answers:["It may use fewer resources, but some people may be allergic.","How can scientists tell which insects are safe to eat?"]},
-{group:1,journal:"insects",student:"Fictional Learner 04",answers:["It could be another food source, but people have different preferences.","How much feed do crickets need?"]},
-{group:0,journal:"animal-vea",student:"Fictional Learner 01",answers:["I used to fear bats. I now know some help plants reproduce, so I can learn before judging.","I can find out more and observe wild animals from a safe distance."]},
-{group:1,journal:"animal-vea",student:"Fictional Learner 03",answers:["I thought snakes had no useful role. Now I know some control rat populations.","I will leave wild animals alone and ask an adult if help is needed."]},
-{group:0,journal:"animal-extension",student:"Fictional Learner 02",answers:["An octopus changes its skin pattern to blend in.","I would design a camera cover inspired by camouflage to observe wildlife without disturbing it."]},
-{group:1,journal:"animal-extension",student:"Fictional Learner 04",answers:["Geckos have tiny toe structures that help them grip.","A reusable hook could be inspired by gecko toe pads."]},
-{group:0,journal:"plant-vea",student:"Fictional Learner 01",answers:["I can care for rare orchids by leaving them in their habitats.","I will check with the teacher before watering our class plant."]},
-{group:1,journal:"plant-vea",student:"Fictional Learner 03",answers:["I can observe ferns without pulling off their leaves.","I will avoid stepping on small plants in the garden."]},
-{group:0,journal:"plant-extension",student:"Fictional Learner 02",answers:["A sundew has sticky droplets that hold small prey and help it gain nutrients.","I wonder how different sundew leaves look. I can compare photographs."]},
-{group:1,journal:"plant-extension",student:"Fictional Learner 04",answers:["A pitcher plant traps prey in a cup-shaped leaf to obtain nutrients.","I wonder if pitcher plants have different colours. I can read a plant book."]},
-{group:0,journal:"bacteria-vea",student:"Fictional Learner 01",answers:["Some bacteria help make yoghurt.","I would ask for evidence before sharing a claim."]},
-{group:1,journal:"bacteria-vea",student:"Fictional Learner 03",answers:["Bacteria can break down dead living things.","I can listen to new facts and still wash my hands."]},
-{group:0,journal:"bacteria-extension",student:"Fictional Learner 02",answers:["Selected bacteria help turn milk into yoghurt.","I wonder how scientists compare different bacteria safely."]},
-{group:1,journal:"bacteria-extension",student:"Fictional Learner 04",answers:["Some bacteria break down dead leaves.","I wonder how scientists see bacteria using microscopes."]},
-{group:0,journal:"fungi-vea",student:"Fictional Learner 01",answers:["Many fungi help recycle nutrients.","An honest poster avoids exaggerating what fungi can do."]},
-{group:1,journal:"fungi-vea",student:"Fictional Learner 03",answers:["Some fungi help break down wood.","Not every mushroom is safe to eat."]},
-{group:0,journal:"fungi-extension",student:"Fictional Learner 02",answers:["Mycelium can bind plant particles to make a shape.","I would test water resistance and protection."]},
-{group:1,journal:"fungi-extension",student:"Fictional Learner 04",answers:["Packaging can be shaped to protect an object.","I would compare two packaging samples."]},
-{group:0,journal:"materials-vea",student:"Fictional Learner 01",answers:["I can turn a sturdy carton into a useful organiser.","Its firm shape holds light supplies."]},
-{group:1,journal:"materials-vea",student:"Fictional Learner 03",answers:["I would reuse clean supplies.","I would sort waste correctly."]},
-{group:0,journal:"materials-extension",student:"Fictional Learner 02",answers:["A flexible coated sample suits a rain cape.","I would compare water resistance."]},
-{group:1,journal:"materials-extension",student:"Fictional Learner 04",answers:["A transparent visor lets the hero see ahead.","I would compare the same test conditions."]},
-{group:0,journal:"plant-cycles-vea",student:"Fictional Learner 01",answers:["Different food crops are harvested at different stages.","I wonder how farmers tell when pods are mature."]},
-{group:1,journal:"plant-cycles-vea",student:"Fictional Learner 03",answers:["Seeds grow into plants.","I would avoid unnecessary waste."]},
-{group:0,journal:"plant-cycles-extension",student:"Fictional Learner 02",answers:["New seeds develop in fruits.","I would plan a crop for future seeds."]},
-{group:1,journal:"plant-cycles-extension",student:"Fictional Learner 04",answers:["Plants need light.","Keep some plants for seeds."]},
-{group:0,journal:"animal-cycles-vea",student:"Fictional Learner 01",answers:["Larvae and pupae live in water.","I can tell an adult about breeding sites."]},
-{group:1,journal:"animal-cycles-vea",student:"Fictional Learner 03",answers:["Eggs may stick to container walls.","I will ask for help to prevent water collecting."]},
-{group:0,journal:"animal-cycles-extension",student:"Fictional Learner 02",answers:["Dragonflies do not have a pupa.","I would observe the missing stages."]},
-{group:1,journal:"animal-cycles-extension",student:"Fictional Learner 04",answers:["Ladybirds have four main stages.","I would compare the life cycle with a butterfly."]},
-{group:0,journal:"magnets-vea",student:"Fictional Learner 01",answers:["The steel token stayed still on a thick board.","I would change one feature and test again."]},
-{group:1,journal:"magnets-vea",student:"Fictional Learner 03",answers:["Bringing the same magnet closer may help.","I would use the result to improve."]},
-{group:0,journal:"magnets-extension",student:"Fictional Learner 02",answers:["Like poles repel in a guided model.","Lift, guidance and movement are different jobs."]},
-{group:1,journal:"magnets-extension",student:"Fictional Learner 04",answers:["S facing S repels.","I would use guides to keep the model aligned."]},
-{group:0,journal:"plant-system-vea",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"plant-system-vea",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"plant-system-extension",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"plant-system-extension",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"human-system-vea",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"human-system-vea",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"human-system-extension",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"human-system-extension",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"matter-vea",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"matter-vea",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"matter-extension",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"matter-extension",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"light-vea",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"light-vea",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"light-extension",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"light-extension",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"heat-vea",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"heat-vea",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]},
-{group:0,journal:"heat-extension",student:"Fictional Learner 01",answers:["Fictional sample","Fictional sample"]},
-{group:1,journal:"heat-extension",student:"Fictional Learner 03",answers:["Fictional sample","Fictional sample"]}
-];
+function finishView(j){return `<div class="activity celebration"><div aria-hidden="true">🎉</div><h3>Mission complete!</h3><p>You practised all three Es. Your temporary creation and reflection have been cleared. Nothing was sent to a teacher by this portal. If you downloaded your portfolio, return to the SLS assignment to submit it.</p><p><strong>${esc(j.empower.challenge)}</strong></p><div class="finish-actions"><a class="button primary" href="#home">Explore more journals</a><button class="button secondary" data-restart>Practise again</button></div></div>`}
 function curriculumOverview(){
  const official=["Curiosity","Creativity","Integrity","Objectivity","Open-mindedness","Resilience","Responsibility","Healthy Scepticism"];
  const ready=topics.filter(t=>t.veaId).map(t=>({topic:(t.level===4?"P4 · ":"")+t.name,focus:journals[t.veaId].focus}));
  return `<details class="activity curriculum-overview"><summary>P3 and P4 · VEA curriculum alignment</summary><p>Based on the eight Values, Ethics and Attitudes named in the 2023 MOE Primary Science syllabus (printed page 20). All eight now have a dedicated P3 or P4 journal; Objectivity is practised in P4 Human System, Light and Shadow, and Heat Energy. Other character dispositions may be discussed, but the primary label follows the syllabus.</p><div class="curriculum-grid">${official.map(v=>`<div><strong>${esc(v)}</strong><p>${esc(ready.filter(t=>t.focus===v).map(t=>t.topic).join(" · ")||"Upcoming focus")}</p></div>`).join("")}</div><a href="https://www.moe.gov.sg/-/media/files/primary/syllabus/2023-primary-science.pdf#page=21" target="_blank" rel="noopener noreferrer">MOE Primary Science syllabus ↗</a></details>`;
 }
-function renderDashboard(){
- let f=dashboardFilter,rows=samples.filter(x=>(f.group==="all"||String(x.group)===f.group)&&(f.journal==="all"||x.journal===f.journal));
- let assigned=(f.group==="all"?2:1)*(f.journal==="all"?Object.keys(journals).length:1)*4;
- let pct=Math.round(rows.length/assigned*100);
- main.innerHTML=`<a class="back" href="#home">← All journals</a><section class="dashboard-heading"><div><p class="eyebrow">TEACHER PREVIEW · FICTIONAL DATA</p><h1>Journal overview</h1><p>Compare fictional developed and developing responses to the new consolidation questions. No student creations or answers are shown.</p></div><span class="focus-tag">Demo only</span></section><aside class="privacy"><strong>No live submissions.</strong> This dashboard displays built-in fictional examples only. It is public and has no authentication. Never enter or publish actual student data here.</aside>${curriculumOverview()}<div class="toolbar dash-toolbar"><label>Class <select id="group-filter"><option value="all">All demo classes</option>${demoGroups.map((g,i)=>`<option value="${i}" ${f.group===String(i)?"selected":""}>${g}</option>`).join("")}</select></label><label>Journal <select id="journal-filter"><option value="all">All journals</option>${Object.values(journals).map(j=>`<option value="${j.id}" ${f.journal===j.id?"selected":""}>${esc(j.title)}</option>`).join("")}</select></label></div><div class="metrics"><div><small>Example assignments</small><strong>${assigned}</strong></div><div><small>Example responses</small><strong>${rows.length}</strong></div><div><small>Example completion</small><strong>${pct}%</strong><progress value="${pct}" max="100"></progress></div></div><h2>Sample reflections</h2><div class="reflection-grid">${rows.map(r=>`<article class="activity sample"><small>${esc(demoGroups[r.group])} · ${esc(journals[r.journal].type)}</small><h3>${esc(r.student)}</h3><p class="sample-title">${esc(journals[r.journal].title)}</p>${journals[r.journal].type==="VEA Journal"?`<span class="focus-tag">VEA: ${esc(journals[r.journal].focus)}</span>`:""}${`<div class="sample-answer"><strong>Transfer scenario</strong><p>${esc(consolidations[r.journal].scenario)}</p><strong>${esc(consolidations[r.journal].question)}</strong><p><strong>Fictional ${r.group===0?"developed":"developing"} response:</strong> ${esc(r.group===0?consolidations[r.journal].model:consolidations[r.journal].developing)}</p><small>Look for: ${esc(consolidations[r.journal].check)}</small></div>`}</article>`).join("")||'<p>No fictional responses match the filters.</p>'}</div>`;
+function renderTeacherResources(){
+ main.innerHTML=`<a class="back" href="#home">← All journals</a><section class="teacher-resource-heading"><div><h1>Teacher Resources</h1><p>Plan, assign and assess the 28 Science Through IDEAs! journals with SLS.</p></div><a class="button secondary" href="TEACHER-SLS-GUIDE.md" download>↓ Teacher guide</a></section><aside class="privacy"><strong>Use SLS for submissions and progress monitoring.</strong> This public portal has no student records or grades. Pupils download their work locally and submit to their assigned SLS questions.</aside>${portfolioTeacherView()}${curriculumOverview()}${teacherAssessmentView()}`;
 }
 function changeStage(n){stopSpeech();session.stage=n;session.visited.add(n);renderJournal();focusMain()}
 function getQuiz(id){let j=session.j;return id==="equip"?j.equip.quiz:id==="media"?j.experience.media.checkpoint:id==="experience"?j.experience.quiz:j.experience.extra}
@@ -220,6 +156,8 @@ main.addEventListener("click",e=>{
  if(b.dataset.action==="catalogue"){e.preventDefault();$("#catalogue").scrollIntoView();return}
  if(b.dataset.level){level=Number(b.dataset.level);renderHome();main.querySelector(`[data-level="${level}"]`).focus();return}
  if(!session)return;
+ if(session.stage===2&&!session.done&&b.hasAttribute("data-portfolio-pdf")){portfolioDownload();return}
+ if(session.stage===2&&!session.done&&b.hasAttribute("data-portfolio-copy")){portfolioCopy();return}
  if(session.stage===2&&!session.done&&studioClick(b))return;
  if(mazeClick(b))return;
  if(matterLabClick(b))return;
@@ -247,13 +185,12 @@ main.addEventListener("click",e=>{
  if(b.dataset.check){let id=b.dataset.check;session.answers[id].checked=true;let box=b.closest("[data-quiz]");let q=getQuiz(id),a=session.answers[id],right=isCorrect(q,a.selected);let fb=box.querySelector(".feedback");fb.className="feedback "+(right?"correct":"try");fb.textContent=(right?"Well done! ":"Keep thinking! ")+(right?q.success:q.retry);return}
  if(b.dataset.slide!==undefined||b.dataset.slideIndex!==undefined){stopSpeech();session.slide=b.dataset.slideIndex!==undefined?Number(b.dataset.slideIndex):session.slide+Number(b.dataset.slide);renderJournal();main.querySelector(".story-card").setAttribute("tabindex","-1");main.querySelector(".story-card").focus();return}
  if(b.hasAttribute("data-read")){let status=$("#audio-status");if(!("speechSynthesis" in window)){status.textContent="Read-aloud is not available on this device. Read the text below.";return}let synth=window.speechSynthesis;if(synth.speaking){synth.cancel();status.textContent="Read-aloud stopped.";return}let voice=synth.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));if(!voice){status.textContent="No on-device English voice is available. Please read the story or transcript.";return}let slide=session.j.experience.slides[session.slide];let u=new SpeechSynthesisUtterance(slide.title+". "+slide.text);u.voice=voice;u.rate=.9;u.onend=()=>{if(status.isConnected)status.textContent="Finished reading."};u.onerror=()=>{if(status.isConnected)status.textContent="Read-aloud unavailable. Please read the text below."};status.textContent="Reading this card. Press Read aloud again to stop.";synth.speak(u);return}
- if(b.hasAttribute("data-submit")){if(!studioReady()||!session.studio.reflection.trim()){$("#submit-error").className="feedback try";$("#submit-error").textContent=!studioReady()?(session.j.id==="light-vea"&&!auditComplete()?"Record all four conditions or select the fictional example first.":studioMissions[session.j.id]?.locations&&!session.studio.location?"Choose your school location first.":"Choose a mode and complete your creation first."):"Add your final reflection before finishing.";return}completed.add(session.j.id);session.reflections=["",""];session.answers={};session.poll=null;session.lab={habitat:"rock",skin:"sand",tested:false};session.trap={plant:0,answers:{}};session.microbe=0;session.packaging={test:"drop",choice:null};session.materials=freshMaterials();session.plantCycles=freshPlantCycles();session.animalCycles=freshAnimalCycles();session.magnets=freshMagnets();session.plantSystems=freshPlantSystems();session.humans=freshHumans();session.matter=freshMatter();session.light=freshLight();session.heat=freshHeat();session.studio=newStudio();session.done=true;renderJournal();focusMain();return}
+ if(b.hasAttribute("data-submit")){if(session.portfolioBusy){$("#submit-error").textContent="Wait for the PDF download to finish before clearing your work.";return}if(!studioReady()||!session.studio.reflection.trim()){$("#submit-error").className="feedback try";$("#submit-error").textContent=!studioReady()?(session.j.id==="light-vea"&&!auditComplete()?"Record all four conditions or select the fictional example first.":studioMissions[session.j.id]?.locations&&!session.studio.location?"Choose your school location first.":"Choose a mode and complete your creation first."):"Add your final reflection before finishing.";return}if(!session.studio.portfolioClear){$("#submit-error").textContent="Confirm that you have saved what you need (or are only practising) before clearing your work.";return}completed.add(session.j.id);session.reflections=["",""];session.answers={};session.poll=null;session.lab={habitat:"rock",skin:"sand",tested:false};session.trap={plant:0,answers:{}};session.microbe=0;session.packaging={test:"drop",choice:null};session.materials=freshMaterials();session.plantCycles=freshPlantCycles();session.animalCycles=freshAnimalCycles();session.magnets=freshMagnets();session.plantSystems=freshPlantSystems();session.humans=freshHumans();session.matter=freshMatter();session.light=freshLight();session.heat=freshHeat();session.studio=newStudio();session.done=true;renderJournal();focusMain();return}
  if(b.hasAttribute("data-restart")){currentRoute="";route();return}
 });
 main.addEventListener("change",e=>{
  let t=e.target;
  if(t.id==="topic-filter"){filter=t.value;renderHome();$("#topic-filter").focus();return}
- if(t.id==="group-filter"||t.id==="journal-filter"){dashboardFilter[t.id==="group-filter"?"group":"journal"]=t.value;renderDashboard();$("#"+t.id).focus();return}
  if(!session)return;
  if(studioChange(t))return;
  if(t.name==="poll"){session.poll=Number(t.value);let fb=t.closest(".activity").querySelector(".feedback");fb.className="feedback correct";fb.textContent=session.j.equip.poll.feedback;return}

@@ -49,7 +49,7 @@ function studioModesFor(j){
 }
 const studioColours=["#173d34","#22845a","#e45e6c","#2563b3","#e99c27","#7b4ca3"];
 const supportLevels=[["guided","More guidance"],["independent","Some guidance"],["open","My own way"]];
-const newStudio=()=>({mode:null,location:null,lightAudit:{source:null,records:{}},support:"guided",drafts:{},reflection:"",checks:[false,false,false]});
+const newStudio=()=>({mode:null,location:null,portfolioClear:false,lightAudit:{source:null,records:{}},support:"guided",drafts:{},reflection:"",checks:[false,false,false]});
 function studioDraft(mode=session.studio.mode){
  const s=session.studio;
  if(!s.drafts[mode])s.drafts[mode]={fields:{},icons:{},marks:[],colour:studioColours[0],size:5};
@@ -106,7 +106,7 @@ function studioView(j){
  if(!m||!c)return "";
  return `<div class="activity studio"><div class="studio-heading"><span class="media-type">EMPOWER STUDIO</span><h3>Your mission</h3><p>${esc(m.mission)}</p></div>${studioBrief(m)}${j.id==="light-vea"?lightAuditView():""}${m.locations?`<fieldset class="studio-support"><legend>Where will your poster go?</legend><div class="lab-buttons water-locations">${m.locations.map(([key,label,hint])=>`<button class="button secondary" data-studio-location="${key}" aria-pressed="${s.location===key}"><strong>${esc(label)}</strong><small>${esc(hint)}</small></button>`).join("")}</div></fieldset>`:""}<h3>${m.allowedModes?"Choose your poster format":"Choose how to share your learning"}</h3><div class="studio-modes" role="group" aria-label="Choose how to share">${studioModesFor(j).map(x=>`<button data-studio-mode="${x.id}" aria-pressed="${s.mode===x.id}"><span aria-hidden="true">${x.icon}</span><strong>${x.title}</strong><small>${x.desc}</small></button>`).join("")}</div><p class="small">${m.allowedModes?"Both formats create a poster for your chosen location. Your drafts stay here while you explore.":"All six choices work towards the same mission. Your drafts stay here while you explore."}</p><fieldset class="studio-support"><legend>How much help would you like?</legend><div class="lab-buttons">${supportLevels.map(([key,label])=>`<button class="button secondary" data-studio-support="${key}" aria-pressed="${s.support===key}">${label}</button>`).join("")}</div></fieldset><div id="studio-editor">${studioEditor(j)}</div></div>
  <div class="activity"><h3>My success checklist</h3><p>Check your work against these goals.</p>${(m.criteria||syllabusCriteria[j.id]||["I included accurate science.","I explained my idea or action.",j.type==="VEA Journal"?"I showed the value: "+j.focus:"I shared an application or a scientific question."]).map((x,i)=>`<label class="option"><input type="checkbox" data-studio-check="${i}" ${s.checks[i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>
- <div class="activity consolidation"><span class="media-type">APPLY YOUR LEARNING</span><h3>My final reflection</h3><p>Use what you learnt in a new situation. Everyone answers the same question, whatever creation mode you chose.</p>${j.empower.recallPoll&&session.poll!==null?`<div class="poll-recall"><strong>Your first impression:</strong> ${esc(j.equip.poll.options[session.poll])}</div>`:""}<div class="consolidation-scenario"><strong>${j.type==="VEA Journal"?"A new situation · "+esc(j.focus):"A new science challenge"}</strong><p>${esc(c.scenario)}</p></div><label class="reflection-label" for="studio-reflection">${esc(c.question)}</label>${s.support==="guided"?`<div class="studio-hint consolidation-hints"><strong>Build your explanation</strong><ul>${c.stems.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:s.support==="independent"?`<div class="studio-hint"><strong>Think:</strong> choose your response, use evidence and explain why.</div>`:""}<textarea id="studio-reflection" rows="4" maxlength="750" autocomplete="off" spellcheck="false" placeholder="Explain in 2–3 sentences. Do not enter names or personal details.">${esc(s.reflection)}</textarea><details class="consolidation-check"><summary>Check your reasoning before finishing</summary><p>${esc(c.check)}</p></details><p class="small">There may be more than one reasonable answer. Your teacher can discuss your reasoning; the portal checks only that you have entered a response.</p><div class="submit-note"><strong>Demo submission only</strong><p>Download your creation before finishing if you want to keep it. Finishing clears your temporary work. Nothing is sent to the teacher.</p></div><button class="button primary" data-submit>Finish practice journal →</button><p id="submit-error" class="feedback" role="status"></p></div>`;
+ <div class="activity consolidation"><span class="media-type">APPLY YOUR LEARNING</span><h3>My final reflection</h3><p>Use what you learnt in a new situation. Everyone answers the same question, whatever creation mode you chose.</p>${j.empower.recallPoll&&session.poll!==null?`<div class="poll-recall"><strong>Your first impression:</strong> ${esc(j.equip.poll.options[session.poll])}</div>`:""}<div class="consolidation-scenario"><strong>${j.type==="VEA Journal"?"A new situation · "+esc(j.focus):"A new science challenge"}</strong><p>${esc(c.scenario)}</p></div><label class="reflection-label" for="studio-reflection">${esc(c.question)}</label>${s.support==="guided"?`<div class="studio-hint consolidation-hints"><strong>Build your explanation</strong><ul>${c.stems.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:s.support==="independent"?`<div class="studio-hint"><strong>Think:</strong> choose your response, use evidence and explain why.</div>`:""}<textarea id="studio-reflection" rows="4" maxlength="750" autocomplete="off" spellcheck="false" placeholder="Explain in 2–3 sentences. Do not enter names or personal details.">${esc(s.reflection)}</textarea><details class="consolidation-check"><summary>Check your reasoning before finishing</summary><p>${esc(c.check)}</p></details><p class="small">There may be more than one reasonable answer. Your teacher can discuss your reasoning; the portal checks only that you have entered a response.</p>${portfolioView()}</div>`;
 }
 function studioReady(s=session.studio){
  if(!s.mode)return false;
@@ -171,7 +171,7 @@ function studioClick(b){
   }
  }
  if(b.dataset.studioLocation!==undefined){if(m.locations?.some(x=>x[0]===b.dataset.studioLocation)){s.location=b.dataset.studioLocation;renderJournal();$('[data-studio-location="'+s.location+'"]').focus()}return true}
- if(b.dataset.studioMode!==undefined){if(!studioModesFor(session.j).some(x=>x.id===b.dataset.studioMode))return true;s.mode=b.dataset.studioMode;renderJournal();$('[data-studio-mode="'+s.mode+'"]').focus();return true}
+ if(b.dataset.studioMode!==undefined){s.portfolioClear=false;if(!studioModesFor(session.j).some(x=>x.id===b.dataset.studioMode))return true;s.mode=b.dataset.studioMode;renderJournal();$('[data-studio-mode="'+s.mode+'"]').focus();return true}
  if(b.dataset.studioSupport!==undefined){if(!supportLevels.some(x=>x[0]===b.dataset.studioSupport))return true;s.support=b.dataset.studioSupport;renderJournal();$('[data-studio-support="'+s.support+'"]').focus();return true}
  if(b.hasAttribute("data-studio-sample")){if(session.j.id==="light-vea"&&s.lightAudit.source!=="fictional")return true;studioSample();renderJournal();$("[data-studio-sample]").focus();return true}
  if(!s.mode)return false;
@@ -184,12 +184,13 @@ function studioClick(b){
 }
 function studioInput(t){
  if(!session||session.stage!==2)return false;
- if(t.id==="studio-reflection"){session.studio.reflection=t.value.slice(0,750);return true}
- if(t.dataset.studioField!==undefined&&session.studio.mode){const key=t.dataset.studioField;studioDraft().fields[key]=t.value;const preview=$('[data-studio-preview="'+key+'"]');if(preview)preview.textContent=t.value||"Your idea goes here…";return true}
+ if(t.id==="studio-reflection"){session.studio.portfolioClear=false;const confirm=$("[data-portfolio-clear]");if(confirm)confirm.checked=false;session.studio.reflection=t.value.slice(0,750);return true}
+ if(t.dataset.studioField!==undefined&&session.studio.mode){session.studio.portfolioClear=false;const confirm=$("[data-portfolio-clear]");if(confirm)confirm.checked=false;const key=t.dataset.studioField;studioDraft().fields[key]=t.value;const preview=$('[data-studio-preview="'+key+'"]');if(preview)preview.textContent=t.value||"Your idea goes here…";return true}
  return false;
 }
 function studioChange(t){
  if(!session||session.stage!==2)return false;
+ if(t.dataset.portfolioClear!==undefined){session.studio.portfolioClear=t.checked;return true}
  if(t.dataset.studioCheck!==undefined){session.studio.checks[Number(t.dataset.studioCheck)]=t.checked;return true}
  if(t.id==="studio-brush"){studioDraft().size=Number(t.value);return true}
  if(t.dataset.studioIcon!==undefined){const d=studioDraft(),key=t.dataset.studioIcon,i=Number(t.value),m=studioMissions[session.j.id];if(!m.icons[i])return true;d.icons[key]=i;const p=$('[data-studio-preview-icon="'+key+'"]');if(p)p.textContent=m.icons[i];return true}
@@ -213,12 +214,8 @@ function posterText(g,text,x,y,w,h,maxSize,bold=false){
   if(studioText(measure,clean,x,y,w,lineHeight)-y<=h||size===16){studioText(g,clean,x,y,w,lineHeight);break}
  }
 }
-function downloadStudio(){
- const s=session.studio,m=studioMissions[session.j.id],d=studioDraft(),mode=s.mode, status=$("#studio-status");
- if(!studioReady()){status.textContent=session.j.id==="light-vea"&&!auditComplete()?"Record all four conditions or select the fictional example first.":m.locations&&!s.location?"Choose your school location first.":"Add your creation first. Complete each field, or draw, add a sticker or describe your idea.";return}
- try{
- let url,ext;
- if(["draw","comic","poster"].includes(mode)){
+function studioCreationCanvas(){
+ const s=session.studio,m=studioMissions[session.j.id],d=studioDraft(),mode=s.mode;
   const c=document.createElement("canvas");c.width=1000;c.height=mode==="draw"?1000:1300;const g=c.getContext("2d");
   g.fillStyle="#f0f7e8";g.fillRect(0,0,c.width,c.height);g.fillStyle="#164c3b";g.font="bold 34px sans-serif";studioText(g,session.j.title,45,60,910,40);
   g.font="bold 22px sans-serif";g.fillText(m.allowedModes?"Water conservation poster":"My Empower Studio creation",45,148);g.textAlign="left";g.textBaseline="alphabetic";
@@ -235,6 +232,15 @@ function downloadStudio(){
     g.fillStyle="#ffffff";g.fillRect(45,top,910,315);g.fillStyle="#164c3b";g.font="54px sans-serif";g.fillText(m.icons[d.icons[mode==="poster"?"poster":key]||0],75,top+72);g.font="bold 25px sans-serif";studioText(g,label,160,top+50,730,30);g.font="28px sans-serif";studioText(g,d.fields[key]||"",160,top+105,740,36);top+=350;
    }
   }
+ return c;
+}
+function downloadStudio(){
+ const s=session.studio,m=studioMissions[session.j.id],d=studioDraft(),mode=s.mode, status=$("#studio-status");
+ if(!studioReady()){status.textContent=session.j.id==="light-vea"&&!auditComplete()?"Record all four conditions or select the fictional example first.":m.locations&&!s.location?"Choose your school location first.":"Add your creation first. Complete each field, or draw, add a sticker or describe your idea.";return}
+ try{
+ let url,ext;
+ if(["draw","comic","poster"].includes(mode)){
+  const c=studioCreationCanvas();
   url=c.toDataURL("image/png");ext="png";
  }else{const content=[session.j.title,"My Empower Studio creation",...studioFields(mode).map(([key,label])=>label+"\n"+(d.fields[key]||""))].join("\n\n");url="data:text/plain;charset=utf-8,"+encodeURIComponent(content);ext="txt"}
  const a=document.createElement("a");a.href=url;a.download="IDEAs-"+session.j.id+"-"+mode+"."+ext;document.body.appendChild(a);a.click();a.remove();status.textContent="Your download was requested. Check your device's Downloads folder. Nothing was uploaded.";
