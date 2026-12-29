@@ -1,11 +1,11 @@
-# Science Through IDEAs! — V11 Syllabus-aligned VEA audit (folder-free)
+# Science Through IDEAs! — V12 P4 Plant System (folder-free)
 
 ## Deploy to your existing GitHub Pages portal
 1. Extract the ZIP on your computer. Do not upload the ZIP itself.
 2. Open https://github.com/weiwen23-debug/science-ideas.
 3. Add file → Upload files: select all individual extracted files together, replacing same names. Hidden .nojekyll is optional; leave Pages settings unchanged.
 4. Commit changes, wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=11. The footer should say V11. If necessary, use an incognito window.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=12. The footer should say V12. If necessary, use an incognito window.
 
 ## P3 curriculum alignment (V11)
 The eight named Values, Ethics and Attitudes in the MOE 2023 Primary Science Teaching & Learning Syllabus (printed p. 20, PDF p. 21) are Curiosity, Creativity, Integrity, Objectivity, Open-mindedness, Resilience, Responsibility and Healthy Scepticism.
@@ -25,10 +25,19 @@ Source: https://www.moe.gov.sg/-/media/files/primary/syllabus/2023-primary-scien
 
 Seven distinct named VEAs have meaningful P3 connections. Objectivity is intended for a later P4 focus; no forced assignment. Gratitude and care/concern can still be appreciated as character dispositions but are not separately named as the primary Science VEA labels.
 
-V11 includes all 18 P3 journals and the 10 upcoming P4 journals. All nine extension content modules and extension activity configurations remain unchanged. Five VEA content modules changed. All nine have explicit task-specific success criteria; the five revised journals have six mode-specific creation prompts and tailored guidance. The home catalogue shows the primary VEA and the Teacher demo has a syllabus-alignment overview, source link and updated fictional consolidation examples.
+V11 completed all 18 P3 journals. V12 retains these and adds two P4 Plant System journals: 20 of 28 ready, eight upcoming. All nine extension content modules and extension activity configurations remain unchanged. Five VEA content modules changed. All nine have explicit task-specific success criteria; the five revised journals have six mode-specific creation prompts and tailored guidance. The home catalogue shows the primary VEA and the Teacher demo has a syllabus-alignment overview, source link and updated fictional consolidation examples.
 
-## New Magnets VEA
+## Retained Magnets VEA
 Never Give Up! — a magnetic game design challenge with a failed first trial. Choose steel or aluminium token, thick or thin board. One change per comparison is encouraged; the test button is unavailable when both factors change, and a repeat test can check the outcome. The simulated observations show that the steel token moves when the same magnet is close enough in the thin-board case. The aluminium token is not noticeably attracted in the example. The scene is illustrative and does not simulate a real maze's geometry or quantitative magnetic force. Students review the practice trial table and plan a before/after creative representation. A different magnetic fishing game provides a common final transfer scenario on Resilience. No physical magnet handling required.
+
+## New P4 Plant System journals (V12)
+- Can a City Survive Without Trees? — Responsibility. Students explore the root–stem–leaf system and choose safe responsible actions in three fictional tree-care cases, then design a shaded school area. The final transfer scenario considers healthy leaf removal, food-making, transport and community benefit.
+- Farming Without Soil — extension. Students configure water/mineral supply, light and root oxygen in a qualitative, fictional hydroponics model; compare observations and design a compact urban farm. The final scenario compares mineral-salt supply and asks for a fair investigation of light. Nutrient solution is not food made by green leaves.
+- Six representation modes, three support levels, distinct success criteria, final transfer reflections and fictional teacher examples for each. No real tree handling, farm construction, nutrient mixing or electrical work required.
+- NParks video: https://www.youtube.com/watch?v=y8v9roL4wN0 ; reading: https://www.nparks.gov.sg/publications-resources/articles/the-gift-of-trees
+- Singapore Food Agency video: https://www.youtube.com/watch?v=pJ8qeBnJZXs ; reading: https://www.sfa.gov.sg/food-science-and-technology/technology/agriculture-technologies
+- Teacher background: https://extension.unh.edu/resource/hydroponics-home
+- Responsibility is one of the eight named syllabus VEAs; the P4 journal reinforces it in a different science context. Objectivity remains planned for Human System.
 
 ## 3Es and Empower
 - Equip: mission, science and explicit named VEA, poll and feedback.
@@ -37,8 +46,8 @@ Never Give Up! — a magnetic game design challenge with a failed first trial. C
 - Local PNG exports for drawings, comics, infographics; text file for lyrics, writing, speaking cues. No recordings.
 
 ## Testing
-Run node engine-test.cjs. It exercises the actual application templates and click handlers in a DOM harness: all 18 journal flows, official label membership, seven distinct focuses, dashboard alignment, catalogue, quiz feedback, media click-to-load, models, support and modes, input escaping, finishing and state clearing, and absence of persistence/network APIs. 
-Run node studio-export-test.cjs if @napi-rs/canvas is installed: 54 actual PNG renderings and 54 text exports across 18 journals. The site requires no package install. 
+Run node engine-test.cjs. It exercises the actual application templates and click handlers in a DOM harness: all 20 journal flows, official label membership, seven distinct focuses, dashboard alignment, catalogue, quiz feedback, media click-to-load, models, support and modes, input escaping, finishing and state clearing, and absence of persistence/network APIs. 
+Run node studio-export-test.cjs if @napi-rs/canvas is installed: 60 actual PNG renderings and 60 text exports across 20 journals. The site requires no package install. 
 The ZIP is verified for integrity. Live browser layout, touch input, and playback of third-party videos still require verification on an actual browser (Chromium executable is unavailable in the local test workspace).
 
 ## Privacy
@@ -48,8 +57,8 @@ YouTube privacy-enhanced embeds load only after an explicit click; ordinary conn
 ## Files
 index.html, style.css, app.js: shared interface and activity engine.
 topics.js: catalogue.
-dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js, magnets-vea.js, magnets-extension.js: journal modules.
-materials-labs.js, plant-cycle-labs.js, animal-cycle-labs.js, magnet-labs.js: local models.
+dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js, materials-vea.js, materials-extension.js, plant-cycles-vea.js, plant-cycles-extension.js, animal-cycles-vea.js, animal-cycles-extension.js, magnets-vea.js, magnets-extension.js, plant-system-vea.js, plant-system-extension.js: journal modules.
+materials-labs.js, plant-cycle-labs.js, animal-cycle-labs.js, magnet-labs.js, plant-system-labs.js: local models.
 consolidation.js: common transfer questions, scaffolds and fictional developed/developing answers.
 studio.js: mission, representation tools and export logic.
 hero.png: existing local banner.

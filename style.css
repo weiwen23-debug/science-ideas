@@ -207,3 +207,21 @@
 .maze-token{position:absolute;left:12%;top:43%;width:34px;height:34px;display:grid;place-items:center;background:#6e7483;color:white;border:3px solid #4d5666;border-radius:50%;z-index:1}.maze-token.maze-success{left:auto;right:12%;background:#287e56}
 .maze-magnet{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:700;white-space:nowrap}
 .curriculum-overview summary{font-weight:750;cursor:pointer;color:#244b3f}.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;margin:1rem 0}.curriculum-grid>div{background:#f3f6ee;border:1px solid #d1dfce;padding:12px;border-radius:12px}.curriculum-grid p{font-size:.85rem;margin:.35rem 0 0;overflow-wrap:anywhere}
+
+/* P4 plant-system laboratories */
+.tree-system-visual{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;background:#f0f8e8;border-radius:18px;padding:1rem;margin:1rem 0}
+.tree-diagram{display:flex;flex-direction:column;align-items:center;min-width:190px;text-align:center;font-weight:700}
+.tree-diagram>div{padding:.6rem;border:3px solid transparent}
+.tree-canopy{background:#cbe7ab;border-radius:50% 50% 18px 18px;width:190px;color:#21482e}
+.tree-trunk{background:#ae805a;color:#fff;width:90px;border-radius:4px}
+.tree-roots{background:#ebd4ae;color:#543517;border-radius:8px 8px 25px 25px;width:210px}
+.tree-diagram .tree-highlight{border-color:#a25412;box-shadow:0 0 0 3px #f9df8e}
+.plant-flow{display:grid;gap:.4rem;color:#234d38;max-width:250px}
+.plant-flow span{margin-bottom:.6rem}
+.hydro-scene{padding:1rem;background:#e9f5e6;border-radius:18px;text-align:center;margin:1rem 0;overflow:hidden}
+.hydro-dark{background:#d8deed}
+.hydro-light{font-weight:700;padding:.5rem}
+.hydro-leaves{font-size:clamp(2rem,7vw,4rem);line-height:1.2}
+.hydro-bed{background:#c5d0c4;border-radius:8px 8px 0 0;padding:.5rem;font-weight:700;color:#223d30}
+.hydro-water{background:#c0e9f7;border:2px solid #80c7e2;border-radius:0 0 16px 16px;padding:1rem;color:#163b50;font-weight:700}
+.hydro-water.dry{background:#eee4d0;border-color:#bcaa8b;color:#503c23}
