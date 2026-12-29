@@ -9,7 +9,7 @@ const maglevQuestions=[
  {question:"How can we keep the model aligned above the track?",options:["Remove the guides so it can tilt freely.","Use side guides to keep the model aligned.","Use only a heavier model."],correct:1,why:"Side guides help prevent the model sliding or tipping out of alignment."},
  {question:"It is lifted but does not move forward. What else is needed?",options:["A force directed along the track, such as a controlled magnetic propulsion system.","Nothing; the upward force automatically moves it forward.","Remove every magnet."],correct:0,why:"Lift and forward movement are separate jobs. A real powered maglev uses a propulsion system."}
 ];
-const freshMagnets=()=>({evidence:{index:0,records:{}},lev:{train:"S",track:"N",tested:false,answers:{}}});
+const freshMagnets=()=>({evidence:{index:0,records:{}},maze:freshMaze(),lev:{train:"S",track:"N",tested:false,answers:{}}});
 function magnetEvidenceLab(){
  const m=session.magnets.evidence,x=magnetSamples[m.index],r=m.records[m.index]||{},count=magnetSamples.filter((s,i)=>m.records[i]?.record===(s.attracted?"yes":"no")).length;
  const actual=x.attracted?"yes":"no";
@@ -42,4 +42,22 @@ function magnetLabClick(b){
   $("#maglev-lab").innerHTML=maglevLab();$("#maglev-lab").querySelector(k).focus();return true;
  }
  return false;
+}
+
+
+/* Simulated observations, not measurements. The fixed magnet is beneath a non-magnetic board. */
+function freshMaze(){return {token:"steel",board:"thick",last:{token:"steel",board:"thick",moves:false},trials:[{token:"steel",board:"thick",moves:false}],tested:false}}
+function mazeLab(){
+ const m=session.magnets.maze,changed=(m.token!==m.last.token?1:0)+(m.board!==m.last.board?1:0);
+ const name=t=>t==="steel"?"Steel":"Aluminium", board=b=>b==="thin"?"Thin board · close":"Thick board · far";
+ return `<div class="lab-title"><span class="media-type">VIRTUAL DESIGN CHALLENGE</span><h3>Magnetic maze makeover</h3><p>Guide a metal token with a magnet underneath the board. The first trial failed. Use this observation to choose a change. All results are fictional practice observations for this model.</p></div><div class="maze-scene" role="img" aria-label="${m.last.moves?"The token reached the goal in the last trial":"The token stayed at the start in the last trial"}"><span class="maze-start">START</span><span class="maze-finish">🏁 FINISH</span><div class="maze-route"></div><span class="maze-token ${m.last.moves?"maze-success":""}" aria-hidden="true">●</span><span class="maze-magnet">🧲 Magnet below board</span></div><div class="lab-result ${m.last.moves?"match":"contrast"}" role="status"><strong>${m.last.moves?"The token moved!":"The token stayed still."}</strong><p>${m.last.moves?"Your steel token was close enough to the magnet in this model.":m.last.token==="aluminium"?"The aluminium token was not noticeably attracted by this classroom magnet.":"The steel token is magnetic, but the magnet was too far away in this model."}</p></div><h3>Change one feature</h3><div class="maglev-pole-controls"><div><strong>Token material</strong><div class="lab-buttons" role="group" aria-label="Choose token material">${["steel","aluminium"].map(v=>`<button class="button secondary" data-maze-token="${v}" aria-pressed="${v===m.token}">${name(v)}</button>`).join("")}</div></div><div><strong>Board thickness</strong><div class="lab-buttons" role="group" aria-label="Choose board thickness">${["thick","thin"].map(v=>`<button class="button secondary" data-maze-board="${v}" aria-pressed="${v===m.board}">${board(v)}</button>`).join("")}</div></div></div><p class="small">${changed===1?"One feature changed. Ready to test!":changed===0?"Choose one change from your last trial, or repeat to check.":"Two features changed. Change just one to find out its effect."} Same magnet and method in every test.</p><button class="button primary" data-maze-test ${changed>1?"disabled":""}>Test my design</button><h3>My design journey</h3><div class="magnet-table-wrap"><table class="magnet-evidence-table"><thead><tr><th>Trial</th><th>Token</th><th>Board</th><th>Observation</th></tr></thead><tbody>${m.trials.map((t,i)=>`<tr><th scope="row">${i===0?"First trial":i+1}</th><td>${name(t.token)}</td><td>${board(t.board)}</td><td>${t.moves?"Moved":"Stayed still"}</td></tr>`).join("")}</tbody></table></div><p class="small">${m.last.moves?"You used evidence to find a working design! Explain your design journey in Empower.": "A setback is a clue. Think about which feature could help, then try again."}</p><button class="button secondary" data-maze-reset>Start again</button>`;
+}
+function mazeClick(b){
+ if(session.j.experience.lab!=="magnet-maze")return false;
+ let s=session.magnets.maze,v=b.dataset,k;
+ if(v.mazeToken!==undefined&&["steel","aluminium"].includes(v.mazeToken)){s.token=v.mazeToken;k=`[data-maze-token="${s.token}"]`}
+ else if(v.mazeBoard!==undefined&&["thin","thick"].includes(v.mazeBoard)){s.board=v.mazeBoard;k=`[data-maze-board="${s.board}"]`}
+ else if(v.mazeTest!==undefined){if((s.token!==s.last.token?1:0)+(s.board!==s.last.board?1:0)>1)return true;const t={token:s.token,board:s.board,moves:s.token==="steel"&&s.board==="thin"};s.last=t;s.tested=true;if(s.trials.length>=12)s.trials.splice(1,1);s.trials.push(t);k="[data-maze-test]"}
+ else if(v.mazeReset!==undefined){session.magnets.maze=freshMaze();k='[data-maze-token="steel"]'}else return false;
+ $("#magnet-maze-lab").innerHTML=mazeLab();$("#magnet-maze-lab").querySelector(k).focus();return true;
 }

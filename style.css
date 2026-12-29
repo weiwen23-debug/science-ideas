@@ -185,3 +185,25 @@
 /* Keep the pole-to-track contact and lifting gap separate from the status label. */
 .maglev-gap,.maglev-visual.lifted .maglev-gap{position:absolute;top:.45rem;height:auto;align-items:center;padding:0;z-index:2}
 .model-rail{margin-top:42px}.model-train{transform:translateY(35px)}.maglev-visual.lifted .model-train{transform:translateY(-15px)}
+
+/* Magnet Mythbusters: purposeful science-fair exhibit brief. */
+.myth-mission{margin:18px 23px 22px;padding:18px;border:1px solid #dacced;background:#f8f6ff;border-radius:16px}
+.myth-mission h3{margin:0 0 12px;font-size:1.2rem}
+.myth-sign{display:flex;flex-direction:column;gap:.4rem;border:2px dashed #bd5d3f;background:#fff0d5;color:#71351e;border-radius:12px;padding:14px;text-align:center;overflow-wrap:anywhere}
+.myth-sign span{font-size:.75rem;font-weight:800;letter-spacing:.045em}.myth-sign strong{font-size:1.25rem;line-height:1.35}
+.myth-evidence{border:1px solid #c8d8d2;background:white;border-radius:12px;padding:12px;margin:14px 0}.myth-evidence summary{font-weight:700;cursor:pointer}
+.myth-samples,.myth-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.myth-samples>div,.myth-steps>div{padding:10px;background:white;border:1px solid #d9d3e6;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.myth-samples>div{text-align:center}.myth-samples span,.myth-samples strong,.myth-samples small{display:block}.myth-samples span{font-size:2rem}.myth-samples small{margin-top:.35rem;color:#345747}
+.myth-steps>div>span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#593f88;color:white;font-weight:800;margin-bottom:.4rem}.myth-steps strong{display:block}.myth-steps p{font-size:.9rem;margin:.35rem 0 0}
+.mode-task{padding:12px;background:#eaf6ed;border-left:4px solid #388864;border-radius:8px}
+@media(max-width:640px){.myth-mission{margin:14px;padding:12px}.myth-samples,.myth-steps{grid-template-columns:1fr}.myth-samples>div{text-align:left}.myth-samples span{float:left;margin-right:.7rem}.myth-sign strong{font-size:1.05rem}}
+
+/* Syllabus focus displayed on ready VEA cards; guided magnetic maze. */
+.catalogue-vea{display:block;font-size:.78rem;color:#5a4378;font-weight:700;margin:.2rem 0}
+.maze-scene{position:relative;height:155px;background:#eff6eb;border:2px solid #aac6a4;border-radius:18px;margin:1rem 0;overflow:hidden}
+.maze-route{position:absolute;left:12%;right:12%;top:48%;height:20px;border:2px dashed #80a17f;border-radius:14px;background:#fff}
+.maze-start,.maze-finish{position:absolute;top:15%;font-size:.8rem;font-weight:800}.maze-start{left:9%}.maze-finish{right:9%}
+.maze-token{position:absolute;left:12%;top:43%;width:34px;height:34px;display:grid;place-items:center;background:#6e7483;color:white;border:3px solid #4d5666;border-radius:50%;z-index:1}.maze-token.maze-success{left:auto;right:12%;background:#287e56}
+.maze-magnet{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:700;white-space:nowrap}
+.curriculum-overview summary{font-weight:750;cursor:pointer;color:#244b3f}.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;margin:1rem 0}.curriculum-grid>div{background:#f3f6ee;border:1px solid #d1dfce;padding:12px;border-radius:12px}.curriculum-grid p{font-size:.85rem;margin:.35rem 0 0;overflow-wrap:anywhere}

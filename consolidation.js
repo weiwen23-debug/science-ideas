@@ -32,14 +32,7 @@ const consolidations={
  model:"I would use an octopus-inspired cover that matches the surroundings, making the camera harder to notice. In the same model habitat, I would compare a matching cover with a contrasting cover from the same viewing distance.",
  developing:"I would use camouflage because the camera would blend in."
  },
- "plant-vea":{
- scenario:"A classmate waters a potted plant every day, even when its soil is very wet. The leaves are starting to droop.",
- question:"What would you advise your classmate to do before watering again? Explain using what you know about different plants' needs, and how your advice shows Care and Concern.",
- stems:["I would suggest…","Different plants need… so…","This shows care and concern because…"],
- check:"Suggest checking the plant's needs rather than guessing, explain why and connect the action to Care and Concern.",
- model:"I would ask our teacher to check the care instructions and growing conditions before adding more water. Different plants need different amounts of water, and drooping can have different causes. Care and concern means choosing an action that actually helps the plant.",
- developing:"I would ask the teacher before watering again because the soil is already wet."
- },
+ "plant-vea":{"scenario": "A classmate waters a potted plant every day, even when its soil is very wet. The leaves are starting to droop.", "question": "What would you advise your classmate to do before watering again? Explain using what you know about different plants’ needs, and how your advice shows Responsibility.", "stems": ["I would suggest…", "Different plants need… so…", "This shows Responsibility because…"], "check": "Suggest checking the plant’s needs rather than guessing, explain why and connect the action to Responsibility for living things.", "model": "I would ask our teacher to check the care instructions and growing conditions before adding more water. Different plants need different amounts of water, and drooping can have different causes. Responsibility means choosing an action that actually helps the living thing.", "developing": "I would ask the teacher before watering again because the soil is already wet."},
  "plant-extension":{
  scenario:"A pitcher plant is kept in a dark cupboard but catches small insects. After some time it is not growing well.",
  question:"Explain why catching insects may not be enough for the plant. What one change would you suggest, and why?",
@@ -48,14 +41,7 @@ const consolidations={
  model:"The insects supply extra nutrients, but the plant still needs light to make its own food. I would ask the teacher to move it to a suitable light condition, because catching prey does not replace light.",
  developing:"I would give it suitable light because it is still a plant."
  },
- "bacteria-vea":{
- scenario:"At lunch, one friend says yoghurt must be harmful because it contains bacteria. Another says that because some bacteria are useful, there is no need to wash hands.",
- question:"How would you respond to both friends using a fact from the journal? Explain how considering different evidence demonstrates Open-mindedness.",
- stems:["To the first friend, I would say… because…","To the second friend, I would say…","Open-mindedness means…"],
- check:"Use a helpful example, recognise that some bacteria can cause illness, and connect both ideas to evidence-based judgement.",
- model:"Certain bacteria help make yoghurt, so their presence does not mean yoghurt is harmful. Some bacteria can cause illness, so we should still wash our hands. Open-mindedness means considering both facts instead of assuming that all bacteria are the same.",
- developing:"Some bacteria help us but some cause illness. I would remind my friends to wash their hands."
- },
+ "bacteria-vea":{"scenario": "A fictional school newsletter says, “Scientists found bacteria on a table, so every bacterium there must be harmful!” A friend wants to share the message without checking.", "question": "What can you conclude from the observation, and what can you not conclude? Use a fact about bacteria and suggest one question or source you would check before sharing the claim. How does this show Healthy Scepticism?", "stems": ["The observation tells us… but not…", "One fact is…", "I would check… because Healthy Scepticism means…"], "check": "Distinguish detecting bacteria from knowing their effects, give a relevant fact, and ask for appropriate evidence rather than accepting the claim.", "model": "The observation shows bacteria were present, but not whether they were harmful. Some bacteria are useful, such as those used in yoghurt. I would ask what kind of bacteria were found and what evidence shows that they cause harm, or check a trusted science source. Healthy Scepticism means questioning a claim before accepting it.", "developing": "Finding bacteria does not mean all are harmful. I would ask how scientists know which ones are harmful."},
  "bacteria-extension":{
  scenario:"In a virtual experiment, two identical cups contain the same amount of milk. Both are kept in the same suitable conditions, but only Cup A has selected yoghurt-making bacteria added. Cup A thickens more than Cup B.",
  question:"What does this result suggest about the role of the bacteria? Use the comparison as evidence. What further observation could help scientists check their explanation?",
@@ -80,14 +66,7 @@ const consolidations={
  model:"I would choose the foam sample for this rainy delivery because both samples protected the model in the drop test, but only the foam sample kept it dry. I would test how well a water-resistant outer layer protects the mycelium sample to see if that design could work too.",
  developing:"I would choose foam for this delivery because it kept the model dry."
  },
- "materials-vea":{
- scenario:"After a class party, your group has a clean cardboard carton that is still sturdy enough to store light craft supplies and a greasy paper food box that cannot be cleaned. A friend says both should go into the blue recycling bin because they are made of paper.",
- question:"What would you do with each box, and why? Use the condition and properties of the materials to explain your decisions. How would your choices show Responsibility towards the environment?",
- stems:["I would… the clean carton because…","I would… the greasy box because…","This shows responsibility because…"],
- check:"Suggest a suitable reuse for the clean carton and correct disposal for contaminated paper; explain how both choices reduce unnecessary waste or contamination.",
- model:"I would reuse the sturdy, clean carton to store light craft supplies, which avoids buying another box. I would put the greasy paper box in general waste because it cannot be cleaned and could contaminate recyclables. I show responsibility by reducing waste and sorting it correctly.",
- developing:"I would reuse the clean carton and put the greasy box in general waste because it is dirty."
- },
+ "materials-vea":{"scenario": "The library needs a way to carry several lightweight bookmarks to a reading corner without scattering them. You have a clean sturdy cardboard carton, clean flexible fabric and a greasy paper food box.", "question": "Invent a useful solution using one or more suitable objects. Explain how a material property helps your design and why you would avoid the greasy box. How does your new design show Creativity?", "stems": ["I could turn… into…", "The material suits the job because…", "My design shows Creativity because…"], "check": "Propose a relevant new use, connect at least one material property to the purpose, avoid contaminated waste and explain the creative solution.", "model": "I could make a bookmark holder from the sturdy carton and use the flexible fabric as a cover to keep the bookmarks together. The carton can hold light objects and the fabric bends easily. I would avoid the greasy food box because it is dirty. This shows Creativity because I found a useful new job for suitable unwanted materials.", "developing": "I could use the sturdy clean carton to hold the bookmarks, instead of buying a new holder. I would not use the greasy box."},
  "materials-extension":{
  scenario:"For a school dance performance, the mascot needs a costume sleeve that can bend when the elbow moves and stretch slightly without losing its shape. In a fictional fair test, fabric A bends easily but hardly stretches. Fabric B bends easily and stretches before returning to its original shape.",
  question:"Which fabric would you choose for the costume sleeve, and why? Use two observations as evidence. What test on the completed sleeve would help you decide whether your choice works well?",
@@ -96,14 +75,7 @@ const consolidations={
  model:"I would choose fabric B because both fabrics bend easily, but only B stretches and returns to its shape. This can help the sleeve move with the elbow. I would repeatedly bend the sleeve on a costume model to see whether it moves freely and keeps its shape.",
  developing:"I would choose B because it bends and stretches. I would check if the sleeve can move with the elbow."
  },
- "plant-cycles-vea":{
- scenario:"At the school canteen, a friend takes more bean vegetables than they need and says, ‘It does not matter if we waste them. Farmers can just grow more straight away!’",
- question:"How would you respond? Use at least two stages of a bean plant's life cycle to explain why food takes time and care to grow. Suggest one realistic action you can take to show Gratitude for the effort behind our food.",
- stems:["A bean plant first… then…","Growing food takes time and care because…","I can show gratitude by…"],
- check:"Describe two stages in the correct order, explain the effort or time needed, and link one realistic action to appreciation of the people who grow our food.",
- model:"A bean seed germinates and grows into a young plant before becoming an adult plant that can form flowers and pods. Farmers have to care for the plants as they grow. I can thank the people who grow our food and ask for a suitable serving, with more if I need it, because I appreciate their effort.",
- developing:"Beans grow from seeds into young plants. Farmers need time to grow them, so I would avoid taking food I do not need."
- },
+ "plant-cycles-vea":{"scenario": "In a school garden, a group harvests lettuce leaves before the plant flowers but leaves some bean plants until their pods mature. A friend wonders why the two plants are harvested at different times.", "question": "What difference do you notice? Use the life cycle to suggest why the harvest stages are different. Ask one new question about the plants and explain how you could find an answer. How does this show Curiosity?", "stems": ["I noticed…", "This may be because…", "I wonder… I could find out by…"], "check": "Notice the different harvest parts and stages, propose a reasonable explanation, ask an investigable question and suggest a safe observation or trusted source.", "model": "The lettuce leaves can be harvested before flowering, while bean pods develop after flowers. Different crops are grown for different parts. I wonder how many changes I can observe from a bean flower to a mature pod. I could observe a bean plant with my teacher over time and record what I see. This shows Curiosity because I ask questions about a difference I noticed.", "developing": "Lettuce is harvested for leaves and beans for pods. I wonder when the bean pods are ready, so I could observe them growing."},
  "plant-cycles-extension":{
  scenario:"An astronaut team harvested every lettuce plant before flowering and has no spare seeds. The next space mission needs a crop that can provide food and seeds for the following generation. The spacecraft has a growing chamber with a water supply and LED lights.",
  question:"Why is the team unable to collect new seeds from the harvested plants? Suggest a plan using a flowering food crop that can provide seeds for another generation. Explain why the LED lights and water supply matter as the plants grow.",
@@ -128,14 +100,7 @@ const consolidations={
  model:"I disagree. The observed larva becomes a pupa, then an adult, so the insect has the same four main life stages as a ladybird. A dragonfly has a nymph but no pupa. The pupa is more useful evidence about the life-cycle pattern than wings alone. To identify the exact species, I would compare the adult's body shape and wing patterns with a reliable identification guide.",
  developing:"The insect has a pupa like a ladybird and not a dragonfly. I would look at its body and compare it with a guide."
  },
- "magnets-vea":{
- scenario:"Your group predicts that all metals will be attracted by a magnet. You test a steel clip and an aluminium strip using the same magnet and method. The steel clip is attracted but the aluminium strip is not. Your partner wants to change the aluminium result to match the group's prediction before showing the teacher.",
- question:"What should you tell your partner? Use both observations to explain whether the claim is supported. Explain what you would do if the group doubts the unexpected result and how your decision demonstrates Integrity.",
- stems:["The claim is / is not supported because…","If we are unsure, I would…","I demonstrate Integrity by…"],
- check:"Use both observations, revise the all-metals claim, suggest checking and repeating with the same method without altering records, and explain why honest evidence matters.",
- model:"The claim is not supported because the steel clip was attracted but the aluminium strip was not. I would record both results honestly and check our method, then repeat the test using the same magnet and method if we are unsure. I would update the claim to say some metals are magnetic, not all. Integrity means sharing what we really observed, rather than changing results to match what we hoped to see.",
- developing:"Only the steel clip was attracted, so not all metals are magnetic. I would leave the results as they are and repeat the test."
- },
+ "magnets-vea":{"scenario": "At a school carnival, a magnetic fishing game uses steel fish tokens and a magnet on a string. In a fictional first trial the magnet is held high above the token and nothing moves. Your friend says the game will never work.", "question": "What would you change first, and why? Explain what you would look for in the next trial. If it still does not work, suggest a thoughtful next step. How would this show Resilience?", "stems": ["I would change… because…", "I would look for…", "If it still failed, I would… This shows Resilience because…"], "check": "Use magnetic attraction or distance to propose a relevant change, describe the observation to look for and a thoughtful next step rather than giving up.", "model": "I would lower the same magnet closer to the steel token because magnetic force is generally stronger at a shorter distance. I would look for the token moving towards the magnet. If it still did not move, I would check the token material or ask the teacher to help test the magnet, changing one feature at a time. This shows Resilience because I use the setback to learn and improve.", "developing": "I would bring the magnet closer and check whether the token moves. If it still fails, I would ask for help and try a useful change."},
  "magnets-extension":{
  scenario:"A group builds a guided model train with its south pole facing down and a north pole facing up on the track. It is pulled towards the track. They reverse the track magnet and the light model is supported above the track. When they remove its side guides, it tips sideways. The model does not move forward by itself.",
  question:"Explain why reversing the track magnet changed what happened using the facing magnetic poles. Use the tipping observation to explain the purpose of the guides, and suggest what else a real maglev train needs to travel forward.",
