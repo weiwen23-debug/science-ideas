@@ -1,11 +1,11 @@
-# Science Through IDEAs! — V14 P4 Three States of Matter (folder-free)
+# Science Through IDEAs! — V14.1 P4 Three States of Matter (folder-free)
 
 ## Deploy to your existing GitHub Pages portal
 1. Extract the ZIP on your computer. Do not upload the ZIP itself.
 2. Open https://github.com/weiwen23-debug/science-ideas.
 3. Add file → Upload files: select all individual extracted files together, replacing same names. Hidden .nojekyll is optional; leave Pages settings unchanged.
 4. Commit changes, wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=14. The footer should say V14. If necessary, use an incognito window.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=14.1. The footer should say V14.1. If necessary, use an incognito window.
 
 ## P3 curriculum alignment (V11)
 The eight named Values, Ethics and Attitudes in the MOE 2023 Primary Science Teaching & Learning Syllabus (printed p. 20, PDF p. 21) are Curiosity, Creativity, Integrity, Objectivity, Open-mindedness, Resilience, Responsibility and Healthy Scepticism.
@@ -90,3 +90,6 @@ engine-test.cjs, studio-export-test.cjs: optional tests.
 .nojekyll: GitHub Pages marker.
 
 All multimedia source links are retained in each journal. Main revised-resource publishers include NParks Singapore, AMNH OLogy, NEA Singapore, Singapore Food Agency, SciShow Kids and Science Buddies.
+
+## V14.1 — Water Conservation Poster
+The Matter VEA Empower Studio now asks pupils to select a school location and create a water conservation poster, using either a drawing or a printable structured poster. Three support levels, the common transfer reflection and demo-only completion remain. Other journals are unchanged. Ask a teacher before printing/displaying. No data is submitted.
