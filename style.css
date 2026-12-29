@@ -131,3 +131,27 @@
 .foam-sample{background:radial-gradient(circle at 35% 35%,#e2e6e7 8%,transparent 15%) 0 0/14px 14px,#f2f5f6}
 .package-card p{margin:6px 0;font-weight:750}.package-card small{font-size:.8rem;color:#526b60}
 @media(max-width:450px){.package-picture{height:74px;font-size:2rem}.package-card{padding:9px}.package-card strong{font-size:.91rem}}
+
+/* Materials: sorting mission and an original simplified suit model. */
+.waste-scene{display:flex;gap:20px;align-items:center;border-radius:14px;padding:20px;margin:14px 0;background:linear-gradient(125deg,#e0f1d9,#edf8ef)}
+.waste-scene>span{font-size:3.7rem;flex-shrink:0}.waste-scene h3{margin-bottom:7px}
+.waste-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.waste-options .button{white-space:normal;min-height:54px;justify-content:center;text-align:center}
+.waste-options [aria-pressed=true],.suit-sample[aria-pressed=true]{border-color:#28774c;background:#e2f4e4;box-shadow:0 0 0 1px #28774c}
+.suit-display{display:grid;grid-template-columns:minmax(155px,1fr) 1fr;gap:15px;align-items:center;border-radius:15px;background:linear-gradient(135deg,#dbeaf8,#f4e6fe);padding:16px;margin:14px 0}
+.hero-model{width:150px;height:178px;position:relative;margin:auto;isolation:isolate}
+.hero-model>div{position:absolute}
+.hero-cape{width:112px;height:139px;left:20px;top:19px;background:#c7b5d6;clip-path:polygon(26% 0,74% 0,100% 100%,0 100%);z-index:0}.hero-cape.part-correct{background:#e85a62}
+.hero-head{left:58px;top:6px;width:37px;height:40px;border-radius:48%;background:#f2c799;border:3px solid #263c64;z-index:3}
+.hero-body{left:48px;top:44px;width:58px;height:76px;background:#4e78be;border:3px solid #263c64;border-radius:13px;z-index:2}
+.hero-pocket,.hero-patch{position:absolute;width:26px;height:24px;background:#d4d6e5;border-radius:6px;font-size:16px;text-align:center;line-height:23px;border:1px solid #7181a1}
+.hero-pocket{top:10px;left:4px}.hero-patch{top:38px;right:4px}
+.hero-pocket.part-correct{background:#c4f1f3;border:2px solid #256d85}.hero-patch.part-correct{background:#f7da64;border:2px solid #9a751d}
+.hero-arm{width:20px;height:73px;top:51px;border-radius:13px;background:#416da9;border:2px solid #263c64;z-index:1}
+.hero-arm.left{left:26px;transform:rotate(18deg)}.hero-arm.right{right:23px;transform:rotate(-18deg)}
+.hero-leg{top:111px;height:62px;width:26px;background:#31548c;border:2px solid #263c64;border-radius:9px;z-index:1}.hero-leg.left{left:48px}.hero-leg.right{right:43px}
+.suit-status{color:#294363}.suit-status p{font-size:.86rem;margin:7px 0}.suit-requirement{padding:12px 14px;border:1px solid #c8dce7;background:#eff7ff;border-radius:11px;margin:13px 0}
+.suit-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.suit-sample{display:flex;flex-direction:column;gap:7px;text-align:left;padding:13px;border:2px solid #d8e3dc;background:white;border-radius:13px;color:#263c35;font:inherit;min-width:0}
+.suit-sample>span:not(.sample-icon){font-size:.8rem;line-height:1.35}.suit-sample .sample-icon{font-size:2rem}.suit-sample .select-sample{color:#246344;font-weight:800;margin-top:auto}
+@media(max-width:480px){.waste-scene{padding:12px;gap:12px}.waste-scene>span{font-size:2.7rem}.waste-options{grid-template-columns:1fr}.suit-display{grid-template-columns:1fr}.suit-status{text-align:center}.suit-samples{grid-template-columns:1fr}}

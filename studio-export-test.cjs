@@ -5,9 +5,9 @@ let downloaded=null;
 const status={textContent:''},main={querySelector:s=>status,addEventListener(){},focus(){},innerHTML:''};
 const ctx=vm.createContext({window:{IDEAS:{journals:{}},scrollTo(){},addEventListener(){}},document:{querySelector:s=>s==='#main'?main:status,createElement(tag){if(tag==='canvas')return createCanvas(1000,1300);return {click(){downloaded={href:this.href,name:this.download}},remove(){}}},body:{appendChild(){}}},location:{hash:'#home'},URLSearchParams,console});
 const run=s=>vm.runInContext(s,ctx);
-for(const f of ['topics.js','dog.js','insects.js','animal-vea.js','animal-extension.js','plant-vea.js','plant-extension.js','bacteria-vea.js','bacteria-extension.js','fungi-vea.js','fungi-extension.js','consolidation.js','studio.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx);
+for(const f of ['topics.js','dog.js','insects.js','animal-vea.js','animal-extension.js','plant-vea.js','plant-extension.js','bacteria-vea.js','bacteria-extension.js','fungi-vea.js','fungi-extension.js','materials-vea.js','materials-extension.js','consolidation.js','studio.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx);
 run('let session={j:window.IDEAS.journals.dog,studio:newStudio()};const $=s=>document.querySelector(s);const esc=s=>String(s);');
-for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','plant-extension','bacteria-vea','bacteria-extension','fungi-vea','fungi-extension']){
+for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','plant-extension','bacteria-vea','bacteria-extension','fungi-vea','fungi-extension','materials-vea','materials-extension']){
  run('session.j=window.IDEAS.journals['+JSON.stringify(id)+'];session.studio=newStudio()');
  for(const mode of ['draw','comic','poster','song','write','speak']){
   run('session.studio.mode='+JSON.stringify(mode)+';studioSample()');
@@ -18,4 +18,4 @@ for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','pl
   else assert.match(decodeURIComponent(downloaded.href),/My Empower Studio creation/);
  }
 }
-console.log('PASS — native canvas generated 30 visual PNGs and 30 text exports across ten journals, including drawn strokes and stickers.');
+console.log('PASS — native canvas generated 36 visual PNGs and 36 text exports across twelve journals, including drawn strokes and stickers.');

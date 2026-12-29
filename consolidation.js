@@ -79,5 +79,22 @@ const consolidations={
  check:"Use the drop and water results to justify a design decision, then suggest one relevant further test.",
  model:"I would choose the foam sample for this rainy delivery because both samples protected the model in the drop test, but only the foam sample kept it dry. I would test how well a water-resistant outer layer protects the mycelium sample to see if that design could work too.",
  developing:"I would choose foam for this delivery because it kept the model dry."
+ },
+ "materials-vea":{
+ scenario:"After a class party, your group has a clean cardboard carton that is still sturdy enough to store light craft supplies and a greasy paper food box that cannot be cleaned. A friend says both should go into the blue recycling bin because they are made of paper.",
+ question:"What would you do with each box, and why? Use the condition and properties of the materials to explain your decisions. How would your choices show Responsibility towards the environment?",
+ stems:["I would… the clean carton because…","I would… the greasy box because…","This shows responsibility because…"],
+ check:"Suggest a suitable reuse for the clean carton and correct disposal for contaminated paper; explain how both choices reduce unnecessary waste or contamination.",
+ model:"I would reuse the sturdy, clean carton to store light craft supplies, which avoids buying another box. I would put the greasy paper box in general waste because it cannot be cleaned and could contaminate recyclables. I show responsibility by reducing waste and sorting it correctly.",
+ developing:"I would reuse the clean carton and put the greasy box in general waste because it is dirty."
+ },
+ "materials-extension":{
+ scenario:"You need a reusable bag to carry wet sports equipment. In fictional fair tests, fabric sample A bends easily and stays intact when pulled wet, but water passes through it. Coated fabric sample B also bends easily and stays intact when pulled wet, but no water passes through it.",
+ question:"Which sample would you choose for the bag and why? Use at least two observations as evidence. What would you test on the finished bag before deciding it works well?",
+ stems:["I would choose sample… because…","The test evidence shows… and…","I would test the finished bag by…"],
+ check:"Use at least two relevant observations, including water passing through or not, and suggest a relevant test of the finished bag rather than assuming the material alone guarantees performance.",
+ model:"I would choose B because it bends easily, stays intact when pulled wet and no water passed through it in the sample test. I would also check whether water leaks through the seams of the finished bag, because its construction affects its function.",
+ developing:"I would choose B because water did not pass through it. I would check whether the bag leaks."
  }
+
 };
