@@ -111,5 +111,21 @@ const consolidations={
  check:"Link flowers and fruits to seed production, propose keeping some flowering crops until mature seeds develop, and explain the roles of light and water in growing plants.",
  model:"The lettuce was harvested before flowering, so it did not develop new seeds. I would grow bean plants and allow some to produce flowers and mature pods with seeds for future crops. Seeds need water to germinate under suitable conditions, and young green plants need light to make food and grow well. The water supply helps the plants continue growing.",
  developing:"The lettuce did not form seeds. I would keep some bean plants until they have pods with seeds, and give them water and light."
+ },
+ "animal-cycles-vea":{
+ scenario:"It rained over the weekend. Your group notices an unused bucket with water in the school garden. A friend says, ‘Just pour it out and leave the bucket upright. We don't need to check it again because the water will be gone.’",
+ question:"What would you tell your friend? Use the mosquito's life cycle to explain why removing water helps, why simply emptying the bucket once may not be enough, and what safe action you can take to show Responsibility towards the school community.",
+ stems:["Removing water helps because the larva and pupa…","Emptying it once may not be enough because…","I show responsibility by…"],
+ check:"Link water to larva and pupa development; explain that eggs can remain on container walls or rain can refill the bucket; propose safe adult help and connect this to protecting others.",
+ model:"Larvae and pupae live in water, so removing standing water helps stop them from developing into adult mosquitoes. Eggs can remain on the bucket wall and rain could refill it. I would inform a teacher so an adult can clean it and store it upside down under shelter. Checking and reporting possible breeding sites shows responsibility because our actions can help protect the school community.",
+ developing:"Mosquito larvae live in water, so I would tell a teacher about the bucket. It may collect rain again."
+ },
+ "animal-cycles-extension":{
+ scenario:"A museum has a fictional record of an unfamiliar insect. An egg hatches into a young form. The young insect feeds and grows. Later it becomes a pupa attached to a leaf, then a winged adult emerges. A visitor says it must be a dragonfly because the adult has wings.",
+ question:"Do you agree with the visitor's reasoning? Use the observed stages to compare this insect's life cycle with a dragonfly and a ladybird. Explain which evidence is more useful than simply seeing wings, and suggest one observation you would need before identifying its exact species.",
+ stems:["I do not agree / agree because the record shows…","Compared with a dragonfly…, but like a ladybird…","To identify the exact species, I would observe / compare…"],
+ check:"Use evidence of a pupa to identify a four-stage pattern, contrast with the dragonfly's three-stage pattern, recognise the ladybird's similar pattern and explain why the pattern or wings alone cannot identify an exact species.",
+ model:"I disagree. The observed larva becomes a pupa, then an adult, so the insect has the same four main life stages as a ladybird. A dragonfly has a nymph but no pupa. The pupa is more useful evidence about the life-cycle pattern than wings alone. To identify the exact species, I would compare the adult's body shape and wing patterns with a reliable identification guide.",
+ developing:"The insect has a pupa like a ladybird and not a dragonfly. I would look at its body and compare it with a guide."
  }
 };

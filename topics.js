@@ -7,7 +7,7 @@ topics:[
 {level:3,id:"fungi",name:"Fungi",icon:"🍄",tone:"peach",vea:"Miracle Mushrooms?",extension:"Can Mushrooms Replace Plastic?",veaId:"fungi-vea",extensionId:"fungi-extension"},
 {level:3,id:"materials",name:"Diversity of Materials",icon:"🧱",tone:"blue",vea:"Waste or Wonder?",extension:"Design Your Superhero Suit",veaId:"materials-vea",extensionId:"materials-extension"},
 {level:3,id:"plant-cycles",name:"Life Cycles of Plants",icon:"🌿",tone:"mint",vea:"Food for the Future",extension:"Farming in Outer Space",veaId:"plant-cycles-vea",extensionId:"plant-cycles-extension"},
-{level:3,id:"animal-cycles",name:"Life Cycles of Animals",icon:"🐛",tone:"yellow",vea:"Mission Mozzie Wipeout",extension:"The World's Strangest Animal Transformations"},
+{level:3,id:"animal-cycles",name:"Life Cycles of Animals",icon:"🐛",tone:"yellow",vea:"Mission Mozzie Wipeout",extension:"The World's Strangest Animal Transformations",veaId:"animal-cycles-vea",extensionId:"animal-cycles-extension"},
 {level:3,id:"magnets",name:"Magnets",icon:"🧲",tone:"lilac",vea:"Can You Believe It?",extension:"Can a Train Float Without Wings?"},
 {level:4,id:"plant-system",name:"Plant System",icon:"🪴",tone:"mint",vea:"Can a City Survive Without Trees?",extension:"Farming Without Soil"},
 {level:4,id:"human-system",name:"Human System",icon:"🫀",tone:"peach",vea:"Can You Trust That Advertisement?",extension:"Journey Through Your Gut"},

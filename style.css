@@ -162,3 +162,10 @@
 .cycle-track,.cycle-observations{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:1rem 0}
 .cycle-cell{background:#f3f8ed;border:1px solid #c6d8bd;border-radius:14px;padding:1rem;text-align:center;min-width:0;overflow-wrap:anywhere}
 .cycle-cell span{display:block;font-size:2.4rem;margin-bottom:.4rem}.cycle-cell strong{display:block}.cycle-cell p{margin:.45rem 0 0}
+
+/* Animal life cycle inspection and evidence files. */
+.inspection-scene{display:flex;align-items:center;gap:1rem;padding:1rem;background:#fff5da;border:1px solid #ebd59d;border-radius:16px;margin:1rem 0}
+.inspection-scene>span{font-size:3.5rem;flex:none}.inspection-scene h3,.inspection-scene p{margin:.25rem 0}
+.mozzie-stages .water-stage{background:#e4f2ff;border-color:#96bddc}.mozzie-stages small{display:block;margin-top:.35rem}
+.detective-options{display:grid;gap:.6rem;margin:1rem 0}.detective-options .button{text-align:left;white-space:normal;justify-content:flex-start}
+@media(max-width:420px){.inspection-scene{align-items:flex-start}.inspection-scene>span{font-size:2.5rem}}
