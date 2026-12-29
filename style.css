@@ -115,3 +115,19 @@
 .studio-export{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}.studio-export .button{flex-shrink:0}
 .microbe-model{margin:15px 0;display:flex;align-items:center;gap:20px;border-radius:15px;padding:25px;background:#e3f2e2;min-height:150px}.microbe-model>span{font-size:4rem}.microbe-model p{margin-top:8px}
 @media(max-width:640px){.studio-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.comic-grid{grid-template-columns:1fr}.comic-scene{min-height:120px}.studio>h3,.studio>p,.studio-support,.studio-modes,#studio-editor{margin-left:14px;margin-right:14px}.studio-heading{padding:17px}.poster-facts{grid-template-columns:1fr}.microbe-model{padding:14px;gap:13px}.microbe-model>span{font-size:2.7rem}}
+
+/* Transfer consolidation: single response, contextual reasoning and optional support. */
+.consolidation{border-top:5px solid #7354a8}
+.consolidation h3{font-size:1.45rem;margin:7px 0}
+.consolidation-scenario{background:#f1eafa;border:1px solid #d7c8eb;border-radius:12px;margin:16px 0;padding:15px;color:#393054}
+.consolidation-scenario strong{display:block;margin-bottom:5px;color:#5c438b}
+.consolidation-hints ul{margin:6px 0 0;padding-left:22px}.consolidation-hints li{margin:4px 0;font-size:.93rem}
+.consolidation-check{border:1px solid #d9e6d9;background:#f2f8ee;border-radius:10px;margin:13px 0;padding:12px}.consolidation-check p{margin:7px 0 0}
+.packaging-results{margin:14px 0;padding:13px;border:1px solid #d5e4d7;background:#fbfdf9;border-radius:14px}
+.packaging-results h3{margin:4px 0}.package-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.package-card{background:white;border:1px solid #d6e2d7;border-radius:12px;padding:12px;text-align:center;min-width:0}
+.package-picture{height:94px;display:grid;place-items:center;border-radius:10px;font-size:2.4rem;margin-bottom:10px}
+.mycelium-sample{background:radial-gradient(circle at 20% 20%,#c4aa86 4%,transparent 8%) 3px 3px/16px 16px,#e9ddbf}
+.foam-sample{background:radial-gradient(circle at 35% 35%,#e2e6e7 8%,transparent 15%) 0 0/14px 14px,#f2f5f6}
+.package-card p{margin:6px 0;font-weight:750}.package-card small{font-size:.8rem;color:#526b60}
+@media(max-width:450px){.package-picture{height:74px;font-size:2rem}.package-card{padding:9px}.package-card strong{font-size:.91rem}}

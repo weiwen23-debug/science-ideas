@@ -1,19 +1,33 @@
-# Science Through IDEAs! — V5 Empower Studio + Bacteria (folder-free)
+# Science Through IDEAs! — V6 Fungi + stronger consolidation (folder-free)
 
 ## Update the existing GitHub Pages website
 1. Extract this ZIP on your computer. Do not upload the ZIP itself.
 2. Visit https://github.com/weiwen23-debug/science-ideas.
 3. Choose Add file → Upload files. Select all extracted individual files (no subfolders). Overwrite same-name files; leave existing Pages settings unchanged. Hidden .nojekyll is optional.
 4. Commit changes. Wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=5 and check the footer says V5. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=5 to help avoid stale assets.
-6. Test the Bacteria journals and the new Empower Studio in a previous journal. Direct links: #journal/bacteria-vea and #journal/bacteria-extension.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=6 and check the footer says V6. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=6 to help avoid stale assets.
+6. Test the Fungi journals and the revised final reflection in a previous journal. Direct links: #journal/fungi-vea and #journal/fungi-extension.
 
-If upgrading from V4, the only new or changed website files needed are index.html, topics.js, app.js, style.css, studio.js, bacteria-vea.js and bacteria-extension.js. The archive is cumulative and includes unchanged earlier journal files.
+If upgrading from V5, the only new or changed website files needed are index.html, topics.js, app.js, style.css, studio.js, consolidation.js, fungi-vea.js and fungi-extension.js. The archive is cumulative and includes unchanged earlier journal files.
 
-## What's new in V5
-Eight ready journals, 20 upcoming; all 14 P3/P4 topics remain available in the catalogue.
+## What's new in V6
+Ten ready journals, 18 upcoming; all 14 P3/P4 topics remain available in the catalogue.
 
-### Empower Studio (all 8 ready journals)
+### Stronger consolidation across all ten ready journals
+Each journal ends with a DIFFERENT scenario or science challenge that transfers the learning to a new situation. The common question is the same whichever representation mode pupils choose. VEA questions require a thoughtful decision, relevant scientific evidence or understanding and an explicit explanation of the value in action. Extension questions require evidence-based reasoning, application and/or a relevant next investigation or design test.
+- More guidance: three journal-specific sentence stems.
+- Some guidance: a short reasoning reminder.
+- My own way: a blank response.
+- Optional reasoning self-check gives topic-specific success criteria without supplying the answer.
+- Fictional creation examples fill only the creation, never the final reflection. Teacher demo displays illustrative developed and developing answers to the new questions. Open text is not auto-graded: the app only checks that a response was entered.
+- All consolidation content is in consolidation.js for easy future editing.
+
+### Fungi
+- **Miracle Mushrooms?** — Integrity, sharing scientifically accurate information rather than exaggerating. A SciShow Kids fungi video, NParks Logs Trail resource, scenario questions, and a poster-claim correction transfer task.
+- **Can Mushrooms Replace Plastic?** — mycelium packaging, a manufacturer demonstration and resource (not independent evidence), interactive drop and water tests using clearly fictional example data, and a choice/justify/further-test consolidation task. The virtual example is not evidence about all materials in real life. No growing or handling unfamiliar fungi.
+- The teacher demo is updated to reflect ten journals with fictional examples.
+
+### Empower Studio (all 10 ready journals)
 A common journal-specific mission and success criteria, with six selectable modes:
 - Draw it: mouse/touch drawing canvas, six colours, brush size, topic-themed stickers, undo, and an accessible written description alternative.
 - Tell a story: three editable illustrated comic panels with speech/text bubbles and topic-themed picture choices.
@@ -29,12 +43,12 @@ The Download my creation button creates a local PNG for drawings, comics and inf
 ### Bacteria
 - Are All Bacteria Bad? — Open-mindedness (considering evidence before judgements), with AMNH video, OLogy game link and local fallback, scenario questions, and consolidation about open-mindedness and sensible hygiene.
 - Meet Your Invisible Helpers — selected bacteria and fermentation, with Children's Museum & Theatre of Maine video, AMNH article, local virtual milk-to-yoghurt model and safe evidence-based questions. It is not a live experiment or a food preparation activity. Teacher preview: video shows an actual yoghurt-making demonstration; students should observe only and not replicate the preparation.
-- The teacher demo remains fictional only, now showing examples for all eight journals. It does not receive pupil creations or responses.
-- Prior six content modules and their Equip/Experience content are unchanged. New Empower uses studio missions instead of the earlier two required typed answers.
+- The teacher demo remains fictional only, now showing examples for all ten journals. It does not receive pupil creations or responses.
+- Prior eight content modules and their Equip/Experience content are unchanged. Empower retains the six modes, with stronger consolidation.
 
 ## Test notes
-- Node syntax checks for all JavaScript; engine-test.cjs passes with 14 topics and eight complete journal flows, all six mode choices across each journal, support selection, validation, reflection escaping, draft clearing, media click-to-load simulation, existing camouflage/trap models, new fermentation model, teacher demo filtering and source-level privacy checks.
-- studio-export-test.cjs passes with @napi-rs/canvas: 24 actual PNG renderings (drawing, comic and infographic across eight journals) and 24 text download payloads (song, write, speak), including strokes and stickers.
+- Node syntax checks for all JavaScript; engine-test.cjs passes with 14 topics and ten complete journal flows, all six mode choices across each journal, support selection, validation, reflection escaping, draft clearing, media click-to-load simulation, existing camouflage/trap models, fermentation and packaging models, teacher demo filtering and source-level privacy checks.
+- studio-export-test.cjs passes with @napi-rs/canvas: 30 actual PNG renderings (drawing, comic and infographic across ten journals) and 30 text download payloads (song, write, speak), including strokes and stickers.
 - The browser executable was not installed in the execution workspace. On-device responsive layout, mouse/touch input and the browser download trigger remain to be verified on the live site. Video playback/embedding has not been independently checked. The source pages and publisher search metadata were verified. The archive is checked for integrity.
 - Run node engine-test.cjs locally, and (optional, with @napi-rs/canvas installed) node studio-export-test.cjs. The website itself requires no dependencies.
 
@@ -45,6 +59,10 @@ No video player, thumbnail, script or tracking resource loads automatically. Tea
 
 ## Resource references
 All journal source links are included in the final sections of individual journals.
+- SciShow Kids — Fungi: Why Mushrooms Are Awesome: https://www.youtube.com/watch?v=2fooP2ienR0
+- NParks — Logs Trail: https://juronglakegardens.nparks.gov.sg/discover/lakeside-garden/logs-trail/
+- Ecovative Design — Mushroom® Packaging: https://www.youtube.com/watch?v=zw2O1PhrzA0
+- Ecovative — Earlier Work: https://ecovative.com/prior-work.html
 - AMNH — Microbes of New York: https://www.youtube.com/watch?v=mTdeZU_8cLI
 - AMNH OLogy — Bacteria in the Cafeteria: https://www.amnh.org/explore/ology/microbiology/bacteria-in-the-cafeteria-game
 - Children's Museum & Theatre of Maine — How to Make Yogurt with Kids: https://www.youtube.com/watch?v=G-CNhymP_Z8
@@ -53,8 +71,9 @@ All journal source links are included in the final sections of individual journa
 ## Modular files
 index.html, style.css, app.js: shared interface and activity engine.
 topics.js: 14 topics and their ready/upcoming state.
-dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js: journal contents.
+dog.js, insects.js, animal-vea.js, animal-extension.js, plant-vea.js, plant-extension.js, bacteria-vea.js, bacteria-extension.js, fungi-vea.js, fungi-extension.js: journal contents.
 studio.js: topic-specific mission configuration and shared Empower Studio editor, rendering and export.
+consolidation.js: scenario-specific consolidation prompts, scaffolds, self-checks and fictional teacher examples.
 hero.png: existing local banner.
 engine-test.cjs, studio-export-test.cjs, README.md: optional tests/documentation.
 .nojekyll: GitHub Pages marker.

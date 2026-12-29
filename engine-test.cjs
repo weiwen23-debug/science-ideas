@@ -8,18 +8,18 @@ function get(selector){if(!elements.has(selector))elements.set(selector,el());re
 const main=get('#main');main.addEventListener=(event,handler)=>handlers[event]=handler;
 const hash={hash:'#home'};const win={scrollTo(){},addEventListener(){}};
 const ctx=vm.createContext({window:win,document:{querySelector:get,createElement:tag=>({...el(),tagName:tag})},location:hash,console,URLSearchParams});
-for(const f of ['topics.js','dog.js','insects.js','animal-vea.js','animal-extension.js','plant-vea.js','plant-extension.js','bacteria-vea.js','bacteria-extension.js','studio.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
+for(const f of ['topics.js','dog.js','insects.js','animal-vea.js','animal-extension.js','plant-vea.js','plant-extension.js','bacteria-vea.js','bacteria-extension.js','fungi-vea.js','fungi-extension.js','consolidation.js','studio.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const run=s=>vm.runInContext(s,ctx);const go=h=>{hash.hash=h;run('route()')};
 const has=s=>assert.ok(main.innerHTML.includes(s),s);
 const count=s=>main.innerHTML.split(s).length-1;
 const click=attributes=>handlers.click({target:{closest:()=>({dataset:attributes,hasAttribute:k=>Object.hasOwn(attributes,k.replace('data-',''))})}});
-assert.equal(count('class="topic-card"'),9);assert.equal(count('journal-link unavailable'),10);
+assert.equal(count('class="topic-card"'),9);assert.equal(count('journal-link unavailable'),8);
 has("A Dog in Danger!");has("Could Insects Be Our Future Food?");
 click({level:'4'});assert.equal(count('class="topic-card"'),5);assert.equal(count('journal-link unavailable'),10);
-handlers.change({target:{id:'topic-filter',value:'ready'}});has('coming soon');click({level:'3'});assert.equal(count('class="topic-card"'),4);
+handlers.change({target:{id:'topic-filter',value:'ready'}});has('coming soon');click({level:'3'});assert.equal(count('class="topic-card"'),5);
 handlers.change({target:{id:'topic-filter',value:'all'}});
-const topics=run('topics');assert.equal(topics.length,14);assert.equal(topics.filter(t=>t.veaId).length,4);
-for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','plant-extension','bacteria-vea','bacteria-extension']){
+const topics=run('topics');assert.equal(topics.length,14);assert.equal(topics.filter(t=>t.veaId).length,5);
+for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','plant-extension','bacteria-vea','bacteria-extension','fungi-vea','fungi-extension']){
  go('#journal/'+id);has('EQUIP');has('EXPERIENCE');has('EMPOWER');has('My mission');has('Check answer');
  const q=run('session.j.equip.quiz');assert.equal(run('isCorrect(session.j.equip.quiz,[])'),false);
  assert.equal(run('isCorrect(session.j.equip.quiz,session.j.equip.quiz.correct)'),true);
@@ -38,6 +38,7 @@ for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','pl
   click({trapPlant:'0'});assert.match(get('#trap-lab').innerHTML,/Correct! The two halves/);
  }
  if(id==='bacteria-extension'){has('Milk to yoghurt');click({microbe:'1'});assert.match(get('#microbe-lab').innerHTML,/produce acid/);click({microbe:'2'});assert.match(get('#microbe-lab').innerHTML,/milk thicken/);}
+ if(id==='fungi-extension'){has('Packaging detective');has('fictional practice results');click({packageChoice:'mycelium'});assert.match(get('#packaging-lab').innerHTML,/Try again/);click({packageChoice:'both'});assert.match(get('#packaging-lab').innerHTML,/Correct! Both models/);click({packageTest:'water'});assert.match(get('#packaging-lab').innerHTML,/Water reached the model/);click({packageChoice:'foam'});assert.match(get('#packaging-lab').innerHTML,/Correct! The model stayed dry/);}
  has('Load teacher-approved video');has("Can't watch? Read the key ideas");has('Explore original resource');
  assert.ok(!main.innerHTML.includes('<iframe'));
  assert.match(run('mediaUrl(session.j.experience.media)'),/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}\?/);
@@ -47,29 +48,29 @@ for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','pl
  click({'unload-media':''});has('Load teacher-approved video');assert.ok(!main.innerHTML.includes('<iframe'));
  run('session.answers.media={selected:session.j.experience.media.checkpoint.correct,checked:true};renderJournal()');has('Well done!');
  click({slide:'1'});has('Card 2 of 4');click({slideIndex:'3'});has('Card 4 of 4');
- if(id==='dog')has('A caring choice');else if(id==='insects')has('Safety matters');else if(id==='animal-vea')has("clean-up crew");else if(id==='animal-extension')has('Nature inspires inventors');else if(id==='plant-vea')has('Care is thoughtful action');else if(id==='plant-extension')has('Still a plant!');else if(id==='bacteria-vea')has('Evidence before judgement');else has('Ask a scientist');
+ if(id==='dog')has('A caring choice');else if(id==='insects')has('Safety matters');else if(id==='animal-vea')has("clean-up crew");else if(id==='animal-extension')has('Nature inspires inventors');else if(id==='plant-vea')has('Care is thoughtful action');else if(id==='plant-extension')has('Still a plant!');else if(id==='bacteria-vea')has('Evidence before judgement');else if(id==='bacteria-extension')has('Ask a scientist');else if(id==='fungi-vea')has('Make a fair claim');else has('Choose using evidence');
  // Exercise browser narration fallback through actual handler.
  click({read:''});assert.match(get('#audio-status').textContent,/not available/);
  run('session.answers.experience={selected:session.j.experience.quiz.correct,checked:true};session.answers.extra={selected:session.j.experience.extra.correct,checked:true};renderJournal()');assert.equal(count('Well done!'),3);
- click({next:''});has('Empower Studio'.toUpperCase());has('My final reflection');has('Demo submission only');if(id==='animal-vea'){has('Your first impression:');has('I feel uneasy or afraid of bats.');}
+ click({next:''});has('Empower Studio'.toUpperCase());has('My final reflection');has('APPLY YOUR LEARNING');has('Build your explanation');has('Check your reasoning');has('Demo submission only');assert.ok(run('consolidations[session.j.id].scenario.length>50'));has(run('esc(consolidations[session.j.id].question)'));has(run('esc(consolidations[session.j.id].scenario)'));assert.ok(!main.innerHTML.includes(run('esc(consolidations[session.j.id].model)')));if(id==='animal-vea'){has('Your first impression:');has('I feel uneasy or afraid of bats.');}
  for(const mode of ['draw','comic','poster','song','write','speak']){
   click({studioMode:mode});assert.equal(run('session.studio.mode'),mode);has('Download my creation');
   assert.equal(run('studioReady()'),false);
-  run('studioSample();renderJournal()');assert.equal(run('studioReady()'),true);
+  run('studioSample();renderJournal()');assert.equal(run('studioReady()'),true);assert.equal(run('session.studio.reflection'),'');
  }
- click({studioSupport:'open'});assert.equal(run('session.studio.support'),'open');assert.ok(!main.innerHTML.includes('Ideas and sentence starters'));
+ click({studioSupport:'open'});assert.equal(run('session.studio.support'),'open');assert.ok(!main.innerHTML.includes('Ideas and sentence starters'));assert.ok(!main.innerHTML.includes('Build your explanation'));
  click({studioMode:'write'});handlers.input({target:{dataset:{studioField:'writing'},value:'Fictional <example> & answer'}});run('renderJournal()');has('Fictional &lt;example&gt; &amp; answer');
  handlers.input({target:{dataset:{},id:'studio-reflection',value:''}});click({submit:''});assert.match(get('#submit-error').textContent,/final reflection/);
  handlers.input({target:{dataset:{},id:'studio-reflection',value:'Fictional reflection'}});click({submit:''});has('Mission complete!');assert.equal(run('Object.keys(session.studio.drafts).length'),0);assert.equal(run('session.studio.reflection'),'');assert.equal(run('Object.keys(session.answers).length'),0);assert.equal(run('Object.keys(session.trap.answers).length'),0);
  click({restart:''});has('My mission');assert.equal(run('session.stage'),0);
 }
-go('#home');assert.equal(count('Practised this session'),8);
-go('#dashboard');assert.equal(count('activity sample'),18);has('FICTIONAL DATA');
-handlers.change({target:{id:'group-filter',value:'0'}});assert.equal(count('activity sample'),9);
+go('#home');assert.equal(count('Practised this session'),10);
+go('#dashboard');assert.equal(count('activity sample'),22);has('FICTIONAL DATA');has('Transfer scenario');has('Fictional developed response');has('Fictional developing response');
+handlers.change({target:{id:'group-filter',value:'0'}});assert.equal(count('activity sample'),11);
 handlers.change({target:{id:'journal-filter',value:'insects'}});assert.equal(count('activity sample'),1);has('25%');
 assert.ok(!main.innerHTML.includes('Fictional &lt;example&gt;')); 
 const code=['app.js','studio.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join(' ');assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|WebSocket)\b/.test(code));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(html,/connect-src 'none'/);assert.match(html,/frame-src https:\/\/www\.youtube-nocookie\.com/);assert.match(html,/form-action 'none'/);assert.ok(!/<form\b/.test(html));
 for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.join(root,m[1].split('?')[0])),m[1]);
 assert.ok(fs.existsSync(path.join(root,'hero.png')));
-console.log('PASS — 14-topic catalogue, level/filter navigation, eight 3Es journals, quiz logic, story cards and transcript, speech fallback, validation, escaped reflection text, demo completion and clearing, sample filters, click-to-load media, media checkpoints, camouflage and trap model states, first-impression recall, six Empower modes per journal, support settings, clearing, and source-level privacy checks.');
+console.log('PASS — 14-topic catalogue, level/filter navigation, ten 3Es journals, quiz logic, story cards and transcript, speech fallback, validation, escaped reflection text, demo completion and clearing, sample filters, click-to-load media, media checkpoints, camouflage and trap model states, first-impression recall, six Empower modes per journal, support settings, clearing, and transfer scenarios, new consolidation prompts, no auto-filled answers, packaging evidence model, and source-level privacy checks.');

@@ -4,7 +4,7 @@ topics:[
 {level:3,id:"animals",name:"Diversity of Animals",icon:"🦋",tone:"peach",vea:"Not All Heroes Are Cute!",extension:"Animals with Real-Life Superpowers",veaId:"animal-vea",extensionId:"animal-extension"},
 {level:3,id:"plants",name:"Diversity of Plants",icon:"🌻",tone:"mint",vea:"Every Plant Matters",extension:"The Strange World of Carnivorous Plants",veaId:"plant-vea",extensionId:"plant-extension"},
 {level:3,id:"bacteria",name:"Bacteria",icon:"🦠",tone:"lilac",vea:"Are All Bacteria Bad?",extension:"Meet Your Invisible Helpers",veaId:"bacteria-vea",extensionId:"bacteria-extension"},
-{level:3,id:"fungi",name:"Fungi",icon:"🍄",tone:"peach",vea:"Miracle Mushrooms?",extension:"Can Mushrooms Replace Plastic?"},
+{level:3,id:"fungi",name:"Fungi",icon:"🍄",tone:"peach",vea:"Miracle Mushrooms?",extension:"Can Mushrooms Replace Plastic?",veaId:"fungi-vea",extensionId:"fungi-extension"},
 {level:3,id:"materials",name:"Diversity of Materials",icon:"🧱",tone:"blue",vea:"Waste or Wonder?",extension:"Design Your Superhero Suit"},
 {level:3,id:"plant-cycles",name:"Life Cycles of Plants",icon:"🌿",tone:"mint",vea:"Food for the Future",extension:"Farming in Outer Space"},
 {level:3,id:"animal-cycles",name:"Life Cycles of Animals",icon:"🐛",tone:"yellow",vea:"Mission Mozzie Wipeout",extension:"The World's Strangest Animal Transformations"},
