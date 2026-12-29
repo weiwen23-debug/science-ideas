@@ -144,9 +144,11 @@
 .hero-cape{width:112px;height:139px;left:20px;top:19px;background:#c7b5d6;clip-path:polygon(26% 0,74% 0,100% 100%,0 100%);z-index:0}.hero-cape.part-correct{background:#e85a62}
 .hero-head{left:58px;top:6px;width:37px;height:40px;border-radius:48%;background:#f2c799;border:3px solid #263c64;z-index:3}
 .hero-body{left:48px;top:44px;width:58px;height:76px;background:#4e78be;border:3px solid #263c64;border-radius:13px;z-index:2}
-.hero-pocket,.hero-patch{position:absolute;width:26px;height:24px;background:#d4d6e5;border-radius:6px;font-size:16px;text-align:center;line-height:23px;border:1px solid #7181a1}
-.hero-pocket{top:10px;left:4px}.hero-patch{top:38px;right:4px}
-.hero-pocket.part-correct{background:#c4f1f3;border:2px solid #256d85}.hero-patch.part-correct{background:#f7da64;border:2px solid #9a751d}
+.hero-visor{position:absolute;top:13px;left:-3px;right:-3px;height:16px;border-radius:8px;background:#a5b3c7;border:2px solid #263c64}
+.hero-visor.part-correct{background:linear-gradient(145deg,#e1fbff,#72c8e3);border-color:#21658d}
+.hero-body>span{display:block;text-align:center;font-size:26px;color:#f5dc75;line-height:62px}
+.hero-glove{position:absolute;bottom:-5px;left:-3px;width:22px;height:23px;border-radius:8px;background:#adb4c5;border:2px solid #263c64}
+.hero-glove.part-correct{background:#efcf58;border-color:#8e6519}
 .hero-arm{width:20px;height:73px;top:51px;border-radius:13px;background:#416da9;border:2px solid #263c64;z-index:1}
 .hero-arm.left{left:26px;transform:rotate(18deg)}.hero-arm.right{right:23px;transform:rotate(-18deg)}
 .hero-leg{top:111px;height:62px;width:26px;background:#31548c;border:2px solid #263c64;border-radius:9px;z-index:1}.hero-leg.left{left:48px}.hero-leg.right{right:43px}

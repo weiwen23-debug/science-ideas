@@ -168,7 +168,7 @@ const samples=[
 {group:0,journal:"materials-vea",student:"Fictional Learner 01",answers:["I can reuse a suitable clean box.","I would check accepted recycling items."]},
 {group:1,journal:"materials-vea",student:"Fictional Learner 03",answers:["I would reuse clean supplies.","I would sort waste correctly."]},
 {group:0,journal:"materials-extension",student:"Fictional Learner 02",answers:["A flexible coated sample suits a rain cape.","I would compare water resistance."]},
-{group:1,journal:"materials-extension",student:"Fictional Learner 04",answers:["A transparent cover lets us see a map.","I would compare the same test conditions."]}
+{group:1,journal:"materials-extension",student:"Fictional Learner 04",answers:["A transparent visor lets the hero see ahead.","I would compare the same test conditions."]}
 ];
 function renderDashboard(){
  let f=dashboardFilter,rows=samples.filter(x=>(f.group==="all"||String(x.group)===f.group)&&(f.journal==="all"||x.journal===f.journal));

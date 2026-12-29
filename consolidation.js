@@ -89,12 +89,12 @@ const consolidations={
  developing:"I would reuse the clean carton and put the greasy box in general waste because it is dirty."
  },
  "materials-extension":{
- scenario:"You need a reusable bag to carry wet sports equipment. In fictional fair tests, fabric sample A bends easily and stays intact when pulled wet, but water passes through it. Coated fabric sample B also bends easily and stays intact when pulled wet, but no water passes through it.",
- question:"Which sample would you choose for the bag and why? Use at least two observations as evidence. What would you test on the finished bag before deciding it works well?",
- stems:["I would choose sample… because…","The test evidence shows… and…","I would test the finished bag by…"],
- check:"Use at least two relevant observations, including water passing through or not, and suggest a relevant test of the finished bag rather than assuming the material alone guarantees performance.",
- model:"I would choose B because it bends easily, stays intact when pulled wet and no water passed through it in the sample test. I would also check whether water leaks through the seams of the finished bag, because its construction affects its function.",
- developing:"I would choose B because water did not pass through it. I would check whether the bag leaks."
+ scenario:"For a school dance performance, the mascot needs a costume sleeve that can bend when the elbow moves and stretch slightly without losing its shape. In a fictional fair test, fabric A bends easily but hardly stretches. Fabric B bends easily and stretches before returning to its original shape.",
+ question:"Which fabric would you choose for the costume sleeve, and why? Use two observations as evidence. What test on the completed sleeve would help you decide whether your choice works well?",
+ stems:["I would choose fabric… because…","Both fabrics…, but only…","I would test the completed sleeve by…"],
+ check:"Compare the bending and stretching observations, explain how the chosen material helps the sleeve move, and suggest a relevant test of the finished sleeve.",
+ model:"I would choose fabric B because both fabrics bend easily, but only B stretches and returns to its shape. This can help the sleeve move with the elbow. I would repeatedly bend the sleeve on a costume model to see whether it moves freely and keeps its shape.",
+ developing:"I would choose B because it bends and stretches. I would check if the sleeve can move with the elbow."
  }
 
 };

@@ -1,23 +1,23 @@
-# Science Through IDEAs! — V7 Diversity of Materials (folder-free)
+# Science Through IDEAs! — V7.1 Revised Superhero Suit (folder-free)
 
 ## Update the existing GitHub Pages website
 1. Extract this ZIP on your computer. Do not upload the ZIP itself.
 2. Visit https://github.com/weiwen23-debug/science-ideas.
 3. Choose Add file → Upload files. Select all extracted individual files (no subfolders). Overwrite same-name files; leave existing Pages settings unchanged. Hidden .nojekyll is optional.
 4. Commit changes. Wait for the latest green Pages deployment under Actions.
-5. Open https://weiwen23-debug.github.io/science-ideas/?v=7 and check the footer says V7. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=7 to help avoid stale assets.
+5. Open https://weiwen23-debug.github.io/science-ideas/?v=7.1 and check the footer says V7.1. If necessary, use a Chrome incognito window. The stylesheet and all script URLs include ?v=7.1 to help avoid stale assets.
 6. Test both new Materials journals and their interactive sorting and suit design. Direct links: #journal/materials-vea and #journal/materials-extension.
 
-If upgrading from V6, the only new or changed website files needed are index.html, topics.js, app.js, style.css, studio.js, consolidation.js, materials-vea.js, materials-extension.js and materials-labs.js. The archive is cumulative and includes unchanged earlier journal files.
+If upgrading from V7, replace index.html, app.js, style.css, studio.js, consolidation.js, materials-extension.js and materials-labs.js. The complete cumulative ZIP is included for convenience. The archive is cumulative and includes unchanged earlier journal files.
 
-## What's new in V7
+## What's new in V7.1
 Twelve ready journals, 16 upcoming; all 14 P3/P4 topics remain available in the catalogue.
 
 ### Diversity of Materials
 - **Waste or Wonder?** — Responsibility towards the environment. NEA Singapore video and National Recycling Programme link. Interactive sorting mission: four specific objects, choose reuse / blue recycling bin / general waste based on the material, condition and need. Immediate feedback, progress, and new scenario-based consolidation about a reusable clean carton and contaminated paper.
-- **Design Your Superhero Suit** — NASA spacesuit video and K–4 reading, then an original interactive model with a rain cape, clear map pocket and wiping patch. Pupils compare four specific fictional tested samples for flexibility, transparency, water passage, absorption and wet pull observations. Each design part requires two useful properties, with feedback. The model is not real protective equipment or a claim about every sample from a material group. Final transfer: select a sample for a wet-sports-equipment bag using evidence and propose a finished-product test.
+- **Design Your Superhero Suit** — NASA spacesuit video and K–4 reading, then an original interactive model with a rainproof cape, clear helmet visor and flexible gloves. Pupils compare four specific fictional tested samples for flexibility, transparency, water passage and stretching/returning to shape. Each design part requires two useful properties, with feedback. The model is not real protective equipment or a claim about every sample from a material group. Final transfer: select fabric for a school mascot costume sleeve using evidence and propose a finished-product test.
 - Both journals offer the six Empower Studio modes, three support options, scenario-based consolidation with topic-specific guidance, and fictional teacher examples.
-- All ten previous journal modules, prior consolidation tasks and previous studio missions are retained.
+- All eleven other journal content modules and their activities remain unchanged. The revised extension uses the same Empower Studio with relevant icons and a new transfer question.
 
 ### Stronger consolidation across all twelve ready journals
 Each journal ends with a DIFFERENT scenario or science challenge that transfers the learning to a new situation. The common question is the same whichever representation mode pupils choose. VEA questions require a thoughtful decision, relevant scientific evidence or understanding and an explicit explanation of the value in action. Extension questions require evidence-based reasoning, application and/or a relevant next investigation or design test.
