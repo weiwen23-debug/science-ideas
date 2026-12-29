@@ -9,6 +9,7 @@ for(const f of ['topics.js','dog.js','insects.js','animal-vea.js','animal-extens
 run('let session={j:window.IDEAS.journals.dog,studio:newStudio()};const $=s=>document.querySelector(s);const esc=s=>String(s);');
 for(const id of ['dog','insects','animal-vea','animal-extension','plant-vea','plant-extension','bacteria-vea','bacteria-extension','fungi-vea','fungi-extension','materials-vea','materials-extension','plant-cycles-vea','plant-cycles-extension','animal-cycles-vea','animal-cycles-extension','magnets-vea','magnets-extension','plant-system-vea','plant-system-extension','human-system-vea','human-system-extension','matter-vea','matter-extension','light-vea','light-extension']){
  run('session.j=window.IDEAS.journals['+JSON.stringify(id)+'];session.studio=newStudio()');
+ if(id==='light-vea')run('auditExample()');
  for(const mode of (id==='matter-vea'?['draw','poster']:['draw','comic','poster','song','write','speak'])){
   run('session.studio.mode='+JSON.stringify(mode)+';studioSample()');
   if(mode==='draw')run('studioDraft().marks.push({type:"stroke",colour:"#22845a",size:5,points:[[10,10],[200,200]]},{type:"stamp",icon:"🌱",x:100,y:100})');
