@@ -1,0 +1,98 @@
+"use strict";
+const {topics,journals}=window.IDEAS;
+const main=document.querySelector("#main");
+const stages=["Equip","Experience","Empower"];
+const stageDesc=["Get ready to learn","Explore and discover","Make learning your own"];
+const icons=["🎒","🧭","🚀"];
+let level=3, filter="all", session=null, currentRoute="", completed=new Set(), dashboardFilter={group:"all",journal:"all"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>main.querySelector(s);
+const link=(id)=>"#journal/"+id;
+function focusMain(){main.focus({preventScroll:true});window.scrollTo(0,0)}
+function stopSpeech(){if("speechSynthesis" in window) window.speechSynthesis.cancel()}
+function route(){
+ const hash=location.hash.slice(1)||"home";stopSpeech();
+ if(hash!==currentRoute){session=null;currentRoute=hash}
+ const homeLink=document.querySelector("#home-link");if(hash==="home")homeLink.setAttribute("aria-current","page");else homeLink.removeAttribute("aria-current");
+ const dashLink=document.querySelector("#dashboard-link");if(hash==="dashboard")dashLink.setAttribute("aria-current","page");else dashLink.removeAttribute("aria-current");
+ if(hash.startsWith("journal/")&&journals[hash.split("/")[1]]){let j=journals[hash.split("/")[1]];if(!session)session={j,stage:0,slide:0,answers:{},poll:null,reflections:["",""],done:false,visited:new Set([0])};renderJournal()}
+ else if(hash==="dashboard")renderDashboard();else renderHome();focusMain();
+}
+function renderHome(){
+ const selected=topics.filter(t=>t.level===level&&(filter==="all"||t.veaId));
+ main.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">YOUR SCIENCE ADVENTURE</p><h1>Discover.<br>Think. <em>Grow.</em></h1><p>Explore the world, ask big questions and put your learning into action.</p><a class="button hero-button" href="#catalogue" data-action="catalogue">Explore journals ↓</a></div><div class="hero-art has-image" aria-hidden="true"><div class="orb orb-one">🦋</div><div class="orb orb-two">🧲</div><div class="orb orb-three">🌱</div><div class="orb orb-four">🔍</div><div class="orbit"></div></div></section>
+ <section class="three-es" aria-label="The three Es">${stages.map((s,i)=>`<div class="mini-stage e${i}"><span aria-hidden="true">${icons[i]}</span><div><strong>${s.toUpperCase()}</strong><small>${stageDesc[i]}</small></div></div>`).join("")}</section>
+ <section id="catalogue" class="catalogue"><div class="section-head"><div><h2>Choose your Science journal</h2><p>Explore a VEA Journal or discover science beyond the classroom.</p></div><div class="counter"><strong>${level===3?"9":"5"}</strong> topics</div></div>
+ <div class="toolbar"><div class="tabs" role="group" aria-label="Primary level"><button class="${level===3?"active":""}" data-level="3" aria-pressed="${level===3}">Primary 3</button><button class="${level===4?"active":""}" data-level="4" aria-pressed="${level===4}">Primary 4</button></div><label class="filter-label">Show <select id="topic-filter"><option value="all"${filter==="all"?" selected":""}>All topics</option><option value="ready"${filter==="ready"?" selected":""}>Ready to explore</option></select></label></div>
+ <div class="legend"><span><span class="dot pink"></span> VEA · Growing as a person</span><span><span class="dot green"></span> Extension · Growing as a scientist</span></div>
+ <div class="topic-grid">${selected.map(topicCard).join("")||'<div class="empty">These journals are coming soon. Try Primary 3 for the working prototype.</div>'}</div></section>
+ <aside class="privacy"><strong>Practice mode</strong> · No names, classes or other personal details are needed. Responses are not stored or transmitted.</aside>`;
+}
+function topicCard(t){return `<article class="topic-card"><div class="topic-top ${t.tone}"><span class="topic-icon" aria-hidden="true">${t.icon}</span><h3>${esc(t.name)}</h3></div><div class="journal-links">${journalCard(t,"vea","VEA Journal","♥")}${journalCard(t,"extension","Extension Journal","✦")}</div></article>`}
+function journalCard(t,k,label,symbol){let id=t[k+"Id"];return id?`<a class="journal-link ${k}" href="${link(id)}"><span class="journal-symbol" aria-hidden="true">${symbol}</span><span><small>${label}</small><strong>${esc(t[k])}</strong><span class="state">${completed.has(id)?"Practised this session":"Start journal"} →</span></span></a>`:`<div class="journal-link unavailable"><span class="journal-symbol" aria-hidden="true">${symbol}</span><span><small>${label}</small><strong>${esc(t[k])}</strong><span class="state">Coming soon</span></span></div>`}
+function renderJournal(){
+ let s=session,j=s.j,i=s.stage;
+ main.innerHTML=`<a class="back" href="#home">← All journals</a><section class="journal-hero ${j.tone}"><div><div class="eyebrow">${esc(j.type)} · PRIMARY ${j.level} · ${esc(j.duration)}</div><h1>${esc(j.title)}</h1><p>${esc(j.intro)}</p><span class="focus-tag">${j.type==="VEA Journal"?"VEA: ":"Focus: "}${esc(j.focus)}</span></div><div class="journal-hero-icon" aria-hidden="true">${j.icon}</div></section>
+ <div class="journal-layout"><aside class="journey"><h2>Your learning journey</h2><div class="progress-track"><div class="progress-segment ${i>=0?"filled":""}"></div><div class="progress-segment ${i>=1?"filled":""}"></div><div class="progress-segment ${i>=2?"filled":""}"></div></div><p>Stage ${i+1} of 3</p>${stages.map((name,n)=>`<button data-stage="${n}" class="journey-step e${n} ${i===n?"current":""}" ${s.visited.has(n)&&!s.done?"":"disabled"} ${i===n?'aria-current="step"':""}><span aria-hidden="true">${icons[n]}</span><span><strong>${name.toUpperCase()}</strong><small>${stageDesc[n]}</small></span></button>`).join("")}<p class="small">Practice answers are not submitted. Your final reflections stay in this page only.</p></aside>
+ <section class="lesson"><div class="stage-heading e${i}"><span aria-hidden="true">${icons[i]}</span><div><small>${stages[i].toUpperCase()}</small><h2>${esc(stageDesc[i])}</h2></div></div>
+ ${s.done?finishView(j):[equipView,experienceView,empowerView][i](j)}
+ </section></div>`;
+}
+function quizView(q,id){
+ const a=session.answers[id]||{selected:[],checked:false}; const right=isCorrect(q,a.selected);
+ return `<div class="activity quiz" data-quiz="${id}"><fieldset><legend>${esc(q.question)}</legend><p class="small">${q.multi?"Choose all that apply.":"Choose one answer."}</p>${q.options.map((opt,n)=>`<label class="option ${a.selected.includes(n)?"chosen":""}"><input type="${q.multi?"checkbox":"radio"}" name="${id}" value="${n}" ${a.selected.includes(n)?"checked":""}><span>${esc(opt)}</span></label>`).join("")}</fieldset><button class="button check" data-check="${id}" ${!a.selected.length?"disabled":""}>Check answer</button><div class="feedback ${a.checked?(right?"correct":"try"):""}" role="status">${a.checked?`<strong>${right?"Well done!":"Keep thinking!"}</strong> ${esc(right?q.success:q.retry)}`:""}</div></div>`
+}
+function isCorrect(q,selected){return selected.length===q.correct.length&&q.correct.every(x=>selected.includes(x))}
+function pollView(p){return `<div class="activity"><fieldset><legend>${esc(p.question)}</legend>${p.options.map((o,i)=>`<label class="option"><input type="radio" name="poll" value="${i}" ${session.poll===i?"checked":""}><span>${esc(o)}</span></label>`).join("")}</fieldset><p class="feedback ${session.poll!==null?"correct":""}" role="status">${session.poll!==null?esc(p.feedback):""}</p></div>`}
+function equipView(j){return `<div class="activity goal"><strong>My mission</strong><p>${esc(j.goal)}</p></div><div class="activity"><h3>${esc(j.equip.title)}</h3><p>${esc(j.equip.body)}</p></div>${j.equip.poll?pollView(j.equip.poll):""}${quizView(j.equip.quiz,"equip")}<div class="lesson-nav"><button class="button primary" data-next>Next: Experience →</button></div>`}
+function experienceView(j){
+ let a=j.experience.slides[session.slide];
+ return `<div class="activity"><div class="story-head"><div><h3>${esc(j.experience.title)}</h3><p class="small">${esc(j.experience.label)}</p></div><button class="button secondary" data-read>🔊 Read aloud</button></div>
+ <p class="small" id="audio-status" role="status">Read-aloud uses an on-device voice if available. You can always read the text below.</p><div class="story-card ${j.tone}"><div class="story-visual" aria-hidden="true">${a.icon}</div><div class="story-content"><small>Card ${session.slide+1} of ${j.experience.slides.length}</small><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></div>
+ <div class="slide-controls"><button class="button secondary" data-slide="-1" ${session.slide===0?"disabled":""}>← Previous</button><span class="slide-dots" aria-label="Card ${session.slide+1} of ${j.experience.slides.length}">${j.experience.slides.map((_,i)=>`<button class="slide-dot ${i===session.slide?"on":""}" data-slide-index="${i}" aria-label="Open card ${i+1}" ${i===session.slide?'aria-current="true"':""}></button>`).join("")}</span><button class="button secondary" data-slide="1" ${session.slide===j.experience.slides.length-1?"disabled":""}>Next card →</button></div><details><summary>Read the full story / transcript</summary>${j.experience.slides.map(x=>`<p><strong>${esc(x.title)}</strong> — ${esc(x.text)}</p>`).join("")}</details></div>
+ ${quizView(j.experience.quiz,"experience")}${quizView(j.experience.extra,"extra")}<div class="lesson-nav"><button class="button secondary" data-prev>← Equip</button><button class="button primary" data-next>Next: Empower →</button></div>`
+}
+function empowerView(j){return `<div class="activity goal"><h3>${esc(j.empower.title)}</h3><p>${esc(j.empower.summary)}</p></div><div class="activity"><h3>My final reflections</h3><p>Use your own words. Write one or two sentences for each question. Do not enter names, classes or personal details.</p>${j.empower.reflection.map((r,i)=>`<label class="reflection-label" for="reflection-${i}">${i+1}. ${esc(r.label)}</label><textarea id="reflection-${i}" data-reflection="${i}" rows="4" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="${esc(r.hint)}">${esc(session.reflections[i])}</textarea><p class="small"><span id="count-${i}">${session.reflections[i].length}</span>/1200 characters</p>`).join("")}<button class="button secondary" data-sample>Use fictional sample responses</button><div class="submit-note"><strong>Demo submission only</strong><p>Your answers are held temporarily on this page. Nothing is sent, saved or added to the teacher dashboard.</p></div><button class="button primary" data-submit>Finish practice journal →</button><p id="submit-error" role="status" class="feedback"></p></div><div class="activity challenge"><h3>🌟 Your real-world challenge</h3><p>${esc(j.empower.challenge)}</p></div><details class="activity"><summary>Optional teacher-approved reading</summary><p>External sources are not required to complete this journal. Ask your teacher before opening.</p><ul>${j.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join("")}</ul></details><div class="lesson-nav"><button class="button secondary" data-prev>← Experience</button></div>`}
+function finishView(j){return `<div class="activity celebration"><div aria-hidden="true">🎉</div><h3>Mission complete!</h3><p>You practised all three Es. Your demo responses have been cleared. Nothing was sent to a teacher or saved.</p><p><strong>${esc(j.empower.challenge)}</strong></p><div class="finish-actions"><a class="button primary" href="#home">Explore more journals</a><button class="button secondary" data-restart>Practise again</button></div></div>`}
+const demoGroups=["Demo Class A","Demo Class B"];
+const samples=[
+{group:0,journal:"dog",student:"Fictional Learner 01",answers:["Janelle told her uncle so someone could help safely.","I will water our class plant when it needs water."]},
+{group:0,journal:"dog",student:"Fictional Learner 02",answers:["She noticed the dog needed help instead of walking away.","I can tell an adult if I see a hurt animal."]},
+{group:1,journal:"dog",student:"Fictional Learner 03",answers:["She asked for help from a trusted adult.","I can make sure my pet has fresh water with an adult."]},
+{group:0,journal:"insects",student:"Fictional Learner 01",answers:["Some insects provide protein, but they have to be prepared safely.","How much land do insect farms need?"]},
+{group:1,journal:"insects",student:"Fictional Learner 03",answers:["It may use fewer resources, but some people may be allergic.","How can scientists tell which insects are safe to eat?"]},
+{group:1,journal:"insects",student:"Fictional Learner 04",answers:["It could be another food source, but people have different preferences.","How much feed do crickets need?"]}
+];
+function renderDashboard(){
+ let f=dashboardFilter,rows=samples.filter(x=>(f.group==="all"||String(x.group)===f.group)&&(f.journal==="all"||x.journal===f.journal));
+ let assigned=(f.group==="all"?2:1)*(f.journal==="all"?2:1)*4;
+ let pct=Math.round(rows.length/assigned*100);
+ main.innerHTML=`<a class="back" href="#home">← All journals</a><section class="dashboard-heading"><div><p class="eyebrow">TEACHER PREVIEW · FICTIONAL DATA</p><h1>Journal overview</h1><p>Explore how meaningful reflections could be displayed in a future approved teacher system.</p></div><span class="focus-tag">Demo only</span></section><aside class="privacy"><strong>No live submissions.</strong> This dashboard displays built-in fictional examples only. It is public and has no authentication. Never enter or publish actual student data here.</aside><div class="toolbar dash-toolbar"><label>Class <select id="group-filter"><option value="all">All demo classes</option>${demoGroups.map((g,i)=>`<option value="${i}" ${f.group===String(i)?"selected":""}>${g}</option>`).join("")}</select></label><label>Journal <select id="journal-filter"><option value="all">All journals</option>${Object.values(journals).map(j=>`<option value="${j.id}" ${f.journal===j.id?"selected":""}>${esc(j.title)}</option>`).join("")}</select></label></div><div class="metrics"><div><small>Example assignments</small><strong>${assigned}</strong></div><div><small>Example responses</small><strong>${rows.length}</strong></div><div><small>Example completion</small><strong>${pct}%</strong><progress value="${pct}" max="100"></progress></div></div><h2>Sample reflections</h2><div class="reflection-grid">${rows.map(r=>`<article class="activity sample"><small>${esc(demoGroups[r.group])} · ${esc(journals[r.journal].type)}</small><h3>${esc(r.student)}</h3><p class="sample-title">${esc(journals[r.journal].title)}</p>${r.answers.map((a,i)=>`<div class="sample-answer"><strong>${esc(journals[r.journal].empower.reflection[i].label)}</strong><p>${esc(a)}</p></div>`).join("")}</article>`).join("")||'<p>No fictional responses match the filters.</p>'}</div>`;
+}
+function changeStage(n){stopSpeech();session.stage=n;session.visited.add(n);renderJournal();focusMain()}
+function getQuiz(id){let j=session.j;return id==="equip"?j.equip.quiz:id==="experience"?j.experience.quiz:j.experience.extra}
+main.addEventListener("click",e=>{
+ let b=e.target.closest("button,[data-action]");if(!b)return;
+ if(b.dataset.action==="catalogue"){e.preventDefault();$("#catalogue").scrollIntoView();return}
+ if(b.dataset.level){level=Number(b.dataset.level);renderHome();main.querySelector(`[data-level="${level}"]`).focus();return}
+ if(!session)return;
+ if(b.dataset.stage!==undefined&&!session.done){changeStage(Number(b.dataset.stage));return}
+ if(b.hasAttribute("data-next")){changeStage(Math.min(2,session.stage+1));return}
+ if(b.hasAttribute("data-prev")){changeStage(Math.max(0,session.stage-1));return}
+ if(b.dataset.check){let id=b.dataset.check;session.answers[id].checked=true;let box=b.closest("[data-quiz]");let q=getQuiz(id),a=session.answers[id],right=isCorrect(q,a.selected);let fb=box.querySelector(".feedback");fb.className="feedback "+(right?"correct":"try");fb.textContent=(right?"Well done! ":"Keep thinking! ")+(right?q.success:q.retry);return}
+ if(b.dataset.slide!==undefined||b.dataset.slideIndex!==undefined){stopSpeech();session.slide=b.dataset.slideIndex!==undefined?Number(b.dataset.slideIndex):session.slide+Number(b.dataset.slide);renderJournal();main.querySelector(".story-card").setAttribute("tabindex","-1");main.querySelector(".story-card").focus();return}
+ if(b.hasAttribute("data-read")){let status=$("#audio-status");if(!("speechSynthesis" in window)){status.textContent="Read-aloud is not available on this device. Read the text below.";return}let synth=window.speechSynthesis;if(synth.speaking){synth.cancel();status.textContent="Read-aloud stopped.";return}let voice=synth.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));if(!voice){status.textContent="No on-device English voice is available. Please read the story or transcript.";return}let slide=session.j.experience.slides[session.slide];let u=new SpeechSynthesisUtterance(slide.title+". "+slide.text);u.voice=voice;u.rate=.9;u.onend=()=>{if(status.isConnected)status.textContent="Finished reading."};u.onerror=()=>{if(status.isConnected)status.textContent="Read-aloud unavailable. Please read the text below."};status.textContent="Reading this card. Press Read aloud again to stop.";synth.speak(u);return}
+ if(b.hasAttribute("data-sample")){session.reflections=session.j.empower.reflection.map(r=>r.sample);renderJournal();$("#reflection-0").focus();return}
+ if(b.hasAttribute("data-submit")){if(session.reflections.some(x=>!x.trim())){$("#submit-error").className="feedback try";$("#submit-error").textContent="Please add a response to both questions, or use the fictional samples.";$("#reflection-"+session.reflections.findIndex(x=>!x.trim())).focus();return}completed.add(session.j.id);session.reflections=["",""];session.answers={};session.poll=null;session.done=true;renderJournal();focusMain();return}
+ if(b.hasAttribute("data-restart")){currentRoute="";route();return}
+});
+main.addEventListener("change",e=>{
+ let t=e.target;
+ if(t.id==="topic-filter"){filter=t.value;renderHome();$("#topic-filter").focus();return}
+ if(t.id==="group-filter"||t.id==="journal-filter"){dashboardFilter[t.id==="group-filter"?"group":"journal"]=t.value;renderDashboard();$("#"+t.id).focus();return}
+ if(!session)return;
+ if(t.name==="poll"){session.poll=Number(t.value);let fb=t.closest(".activity").querySelector(".feedback");fb.className="feedback correct";fb.textContent=session.j.equip.poll.feedback;return}
+ let box=t.closest("[data-quiz]");if(!box)return;let id=box.dataset.quiz;let selected=[...box.querySelectorAll("input:checked")].map(x=>Number(x.value));session.answers[id]={selected,checked:false};box.querySelectorAll(".option").forEach(o=>o.classList.toggle("chosen",o.querySelector("input").checked));box.querySelector(".check").disabled=!selected.length;let f=box.querySelector(".feedback");f.className="feedback";f.textContent="";
+});
+main.addEventListener("input",e=>{if(session&&e.target.dataset.reflection!==undefined){let i=Number(e.target.dataset.reflection);session.reflections[i]=e.target.value;$("#count-"+i).textContent=e.target.value.length}});
+window.addEventListener("hashchange",route);window.addEventListener("pagehide",stopSpeech);route();
